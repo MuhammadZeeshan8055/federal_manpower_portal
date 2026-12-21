@@ -10,7 +10,7 @@
             <div class="cp-auth__visual-copy"><span class="cp-auth__eyebrow">Your overseas career</span><h1>Welcome back to your journey.</h1><p>Access your applicant profile, continue your application and stay ready for suitable overseas opportunities.</p><ul class="cp-auth__benefits"><li>Track your application</li><li>Update your profile</li><li>Stay opportunity-ready</li></ul></div>
         </section>
         <section class="cp-auth__panel"><div class="cp-auth__form-wrap">
-            <div class="cp-auth__brand"><img src="{{ asset('images/federal-group-logo.png') }}" alt="Federal Group of Companies"><span>Applicant portal</span></div>
+            <a href="{{ route('website.home') }}"><div class="cp-auth__brand"><img src="{{ asset('images/federal-group-logo.png') }}" alt="Federal Group of Companies"><span>Applicant portal</span></div></a>
             <div class="cp-auth__form-head"><span class="cp-auth__eyebrow">Secure sign in</span><h2>Welcome back</h2><p>Enter your account details to continue your manpower application.</p></div>
             <form method="POST" action="{{ route('client-portal.login') }}">@csrf
                 <div class="cp-field"><label for="email">Email address</label><input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" required autofocus autocomplete="username">@error('email') <p class="cp-error">{{ $message }}</p> @enderror</div>
