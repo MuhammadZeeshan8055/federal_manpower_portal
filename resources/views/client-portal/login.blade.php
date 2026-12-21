@@ -4,8 +4,8 @@
 @section('shell-class', 'cp-shell--auth')
 
 @section('content')
-    <main class="cp-auth">
-        <section class="cp-auth__visual" style="background-image:url('{{ asset('images/website/hero-passport-traveler.png') }}')">
+    <main class="cp-auth cp-auth--login">
+        <section class="cp-auth__visual" style="background-image:url('{{ asset('images/website/hero-applicant-login.png') }}')">
             <a class="cp-auth__home" href="{{ route('website.home') }}"><span>&larr;</span> Back to website</a>
             <div class="cp-auth__visual-copy"><span class="cp-auth__eyebrow">Your overseas career</span><h1>Welcome back to your journey.</h1><p>Access your applicant profile, continue your application and stay ready for suitable overseas opportunities.</p><ul class="cp-auth__benefits"><li>Track your application</li><li>Update your profile</li><li>Stay opportunity-ready</li></ul></div>
         </section>

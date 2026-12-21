@@ -5,7 +5,7 @@
 
 @section('content')
     <main class="cp-auth cp-auth--register">
-        <section class="cp-auth__visual" style="background-image:url('{{ asset('images/website/hero-business-traveler.png') }}')">
+        <section class="cp-auth__visual" style="background-image:url('{{ asset('images/website/hero-applicant-register.png') }}')">
             <a class="cp-auth__home" href="{{ route('website.home') }}"><span>&larr;</span> Back to website</a>
             <div class="cp-auth__visual-copy"><span class="cp-auth__eyebrow">Start your application</span><h1>Build a profile that opens doors.</h1><p>Register once, share your experience and be prepared for suitable overseas career opportunities.</p><ul class="cp-auth__benefits"><li>One complete profile</li><li>Clear application steps</li><li>Ongoing candidate support</li></ul></div>
         </section>

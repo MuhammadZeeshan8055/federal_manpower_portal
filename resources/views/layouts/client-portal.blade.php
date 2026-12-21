@@ -503,6 +503,11 @@
             background-size: cover;
         }
 
+        .cp-auth--register .cp-auth__visual,
+        .cp-auth--login .cp-auth__visual {
+            background-position: center 12%;
+        }
+
         .cp-auth__visual::before {
             content: "";
             position: absolute;
@@ -704,6 +709,8 @@
 
         @media (max-width: 600px) {
             .cp-auth__visual { min-height: 300px; padding: 28px 22px; background-position: 68% center; }
+            .cp-auth--register .cp-auth__visual,
+            .cp-auth--login .cp-auth__visual { background-position: center 18%; }
             .cp-auth__home { top: 22px; left: 22px; }
             .cp-auth__visual-copy { padding-top: 60px; }
             .cp-auth__visual h1 { font-size: 2.35rem; }
