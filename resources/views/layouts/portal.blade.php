@@ -449,6 +449,7 @@
             };
         }
     </script>
+    @include('partials.session-guard', ['loginUrl' => route('login')])
     @livewireScripts
 </body>
 </html>

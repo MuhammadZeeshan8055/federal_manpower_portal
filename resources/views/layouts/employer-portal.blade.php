@@ -58,6 +58,7 @@
         </div>
     </footer>
 
+    @include('partials.session-guard', ['loginUrl' => route('employer.login')])
     @livewireScripts
 </body>
 </html>

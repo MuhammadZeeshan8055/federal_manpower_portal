@@ -23,7 +23,7 @@ class ExampleTest extends TestCase
 
     public function test_the_login_design_renders_successfully(): void
     {
-        $response = $this->get('/login');
+        $response = $this->get('/admin/login');
 
         $response->assertOk()
             ->assertSee('Sign in to your account')

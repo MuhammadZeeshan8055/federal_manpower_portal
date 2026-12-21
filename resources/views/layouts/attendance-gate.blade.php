@@ -16,6 +16,7 @@
 </head>
 <body class="login-body">
     {{ $slot }}
+    @include('partials.session-guard', ['loginUrl' => route('login')])
     @livewireScripts
 </body>
 </html>
