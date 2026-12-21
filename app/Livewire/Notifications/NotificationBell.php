@@ -119,6 +119,17 @@ class NotificationBell extends Component
             return;
         }
 
+        if ($row->type === 'website_enquiry') {
+            $this->js(
+                'window.dispatchEvent(new CustomEvent("portal-go", { detail: {'
+                .' module: "visitors",'
+                .' feature: "enquiries"'
+                .' }}));'
+            );
+
+            return;
+        }
+
         if (in_array($row->type, ['employer_job_pending', 'employer_pending'], true)) {
             $feature = $row->feature_key ?: ($row->type === 'employer_job_pending' ? 'job-approvals' : 'approvals');
 

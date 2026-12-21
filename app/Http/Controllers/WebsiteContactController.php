@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\WebsiteEnquiry;
+use App\Support\EnquiryNotifications;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,7 @@ class WebsiteContactController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        WebsiteEnquiry::query()->create([
+        $enquiry = WebsiteEnquiry::query()->create([
             'name' => trim($data['name']),
             'email' => strtolower(trim($data['email'])),
             'phone' => filled($data['phone'] ?? null) ? trim($data['phone']) : null,
@@ -26,6 +27,8 @@ class WebsiteContactController extends Controller
             'message' => trim($data['message']),
             'is_read' => false,
         ]);
+
+        EnquiryNotifications::received($enquiry);
 
         return back()->with('enquiry_sent', 'Thank you. Our office received your enquiry.');
     }
