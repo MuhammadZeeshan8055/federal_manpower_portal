@@ -118,8 +118,8 @@
                 </label>
             </div>
 
-            <div class="table-wrap">
-                <table class="data-table">
+            <div class="table-wrap clients-table-wrap">
+                <table class="data-table clients-table">
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -137,8 +137,8 @@
                         @forelse ($clients as $client)
                             <tr wire:key="client-{{ $client->id }}">
                                 <td>
-                                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                                        <span>{{ $client->full_name }}</span>
+                                    <div class="clients-table__name">
+                                        <span class="clients-table__wrap">{{ $client->full_name }}</span>
                                         @if ($client->user_id)
                                             <span class="status status--interview" title="Submitted via client portal">Portal</span>
                                         @endif
@@ -153,18 +153,18 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td>{{ $client->cnic }}</td>
-                                <td>{{ $client->passport_number }}</td>
+                                <td><span class="clients-table__wrap">{{ $client->cnic }}</span></td>
+                                <td><span class="clients-table__wrap">{{ $client->passport_number }}</span></td>
                                 <td>
-                                    {{ $client->country?->name ?: '—' }}
+                                    <span class="clients-table__wrap">{{ $client->country?->name ?: '—' }}</span>
                                     @if ($client->convertedFromCountry)
-                                        <div class="muted" style="font-size:0.75rem;margin-top:2px;">
+                                        <div class="muted clients-table__wrap" style="font-size:0.75rem;margin-top:2px;">
                                             from {{ $client->convertedFromCountry->name }}
                                         </div>
                                     @endif
                                 </td>
-                                <td>{{ $client->trade?->name ?: '—' }}</td>
-                                <td>{{ $client->processStatus?->name ?: '—' }}</td>
+                                <td><span class="clients-table__wrap">{{ $client->trade?->name ?: '—' }}</span></td>
+                                <td><span class="clients-table__wrap">{{ $client->processStatus?->name ?: '—' }}</span></td>
                                 <td>{{ $client->documents_count }}</td>
                                 <td>
                                     @if ($client->overall_status === 'active')

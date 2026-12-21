@@ -51,8 +51,8 @@
                 </label>
             </div>
 
-            <div class="table-wrap">
-                <table class="data-table">
+            <div class="table-wrap visitors-table-wrap">
+                <table class="data-table visitors-table visitors-table--enquiries">
                     <thead>
                         <tr>
                             <th>Date</th>
@@ -68,15 +68,15 @@
                         @forelse ($enquiries as $enquiry)
                             <tr wire:key="enquiry-{{ $enquiry->id }}">
                                 <td>{{ $enquiry->created_at?->format('d M Y') }}</td>
-                                <td>{{ $enquiry->name }}</td>
+                                <td><span class="enquiries-table__wrap">{{ $enquiry->name }}</span></td>
                                 <td>
-                                    {{ $enquiry->email }}
+                                    <span class="enquiries-table__wrap">{{ $enquiry->email }}</span>
                                     @if ($enquiry->phone)
                                         <div class="muted">{{ $enquiry->phone }}</div>
                                     @endif
                                 </td>
-                                <td>{{ $enquiry->enquiry_type ?: '—' }}</td>
-                                <td>{{ $enquiry->message }}</td>
+                                <td><span class="enquiries-table__wrap">{{ $enquiry->enquiry_type ?: '—' }}</span></td>
+                                <td><span class="enquiries-table__message">{{ $enquiry->message }}</span></td>
                                 <td>
                                     @if ($enquiry->is_read)
                                         <span class="status">Read</span>

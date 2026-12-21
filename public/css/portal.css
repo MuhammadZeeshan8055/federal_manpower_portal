@@ -3565,6 +3565,120 @@ button.module-summary__card:disabled {
 .visitors-table .row-action + .row-action {
     margin-left: 0;
 }
+.visitors-table--enquiries th:nth-child(1),
+.visitors-table--enquiries td:nth-child(1) {
+    width: 6.4rem;
+}
+.visitors-table--enquiries th:nth-child(2),
+.visitors-table--enquiries td:nth-child(2) {
+    width: 12%;
+}
+.visitors-table--enquiries th:nth-child(3),
+.visitors-table--enquiries td:nth-child(3) {
+    width: 16%;
+}
+.visitors-table--enquiries th:nth-child(4),
+.visitors-table--enquiries td:nth-child(4) {
+    width: 11%;
+}
+.visitors-table--enquiries th:nth-child(5),
+.visitors-table--enquiries td:nth-child(5) {
+    width: auto;
+}
+.visitors-table--enquiries th:nth-child(6),
+.visitors-table--enquiries td:nth-child(6) {
+    width: 5.2rem;
+}
+.visitors-table--enquiries th:nth-child(7),
+.visitors-table--enquiries td:nth-child(7) {
+    width: 10.5rem;
+}
+.enquiries-table__wrap,
+.enquiries-table__message {
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+.enquiries-table__message {
+    white-space: pre-wrap;
+}
+.clients-table-wrap {
+    overflow-x: auto;
+}
+.clients-table {
+    width: 100%;
+    white-space: normal;
+    table-layout: fixed;
+}
+.clients-table th,
+.clients-table td {
+    vertical-align: top;
+    padding: 10px 8px;
+}
+.clients-table th:nth-child(1),
+.clients-table td:nth-child(1) {
+    width: 16%;
+}
+.clients-table th:nth-child(2),
+.clients-table td:nth-child(2) {
+    width: 11%;
+}
+.clients-table th:nth-child(3),
+.clients-table td:nth-child(3) {
+    width: 10%;
+}
+.clients-table th:nth-child(4),
+.clients-table td:nth-child(4) {
+    width: 10%;
+}
+.clients-table th:nth-child(5),
+.clients-table td:nth-child(5) {
+    width: 11%;
+}
+.clients-table th:nth-child(6),
+.clients-table td:nth-child(6) {
+    width: 9%;
+}
+.clients-table th:nth-child(7),
+.clients-table td:nth-child(7) {
+    width: 3.4rem;
+}
+.clients-table th:nth-child(8),
+.clients-table td:nth-child(8) {
+    width: 5.2rem;
+}
+.clients-table th:nth-child(9),
+.clients-table td:nth-child(9) {
+    width: 12.4rem;
+}
+.clients-table__name {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.clients-table__wrap {
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+.clients-table .master-row-actions {
+    white-space: normal;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: flex-end;
+}
+.clients-table .row-action {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+}
+.clients-table .row-action + .row-action {
+    margin-left: 0;
+}
 .visitors-remind {
     display: inline-block;
     font-size: 0.75rem;
