@@ -40,19 +40,78 @@
             <p><a href="{{ route('employer.register') }}" class="text-link">Employer register <span>&rarr;</span></a></p>
         </div>
 
-        <form class="contact-form" action="mailto:info@federalmanpower.com" method="post" enctype="text/plain">
+        <form class="contact-form" action="{{ route('website.contact.store') }}" method="post">
+            @csrf
             <h2>Send an enquiry</h2>
             <div class="form-row">
-                <label>Full name<input type="text" name="name" required></label>
-                <label>Email address<input type="email" name="email" required></label>
+                <label>Full name<input type="text" name="name" value="{{ old('name') }}" required></label>
+                <label>Email address<input type="email" name="email" value="{{ old('email') }}" required></label>
             </div>
+            @error('name') <p>{{ $message }}</p> @enderror
+            @error('email') <p>{{ $message }}</p> @enderror
             <div class="form-row">
-                <label>Phone number<input type="tel" name="phone"></label>
+                <label>Phone number<input type="tel" name="phone" value="{{ old('phone') }}"></label>
                 <label>Enquiry type<select name="type"><option>Candidate support</option><option>Employer recruitment</option><option>Application status</option><option>General enquiry</option></select></label>
             </div>
-            <label>Message<textarea name="message" rows="6" required placeholder="Tell us how we can help"></textarea></label>
+            <label>Message<textarea name="message" rows="6" required placeholder="Tell us how we can help">{{ old('message') }}</textarea></label>
+            @error('message') <p>{{ $message }}</p> @enderror
             <button class="btn btn-accent" type="submit">Send enquiry <span>&rarr;</span></button>
         </form>
     </div>
 </section>
+
+@if (session('enquiry_sent'))
+    <div class="contact-modal-backdrop" id="contact-confirm-modal" role="presentation">
+        <div
+            class="contact-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-confirm-title"
+            aria-describedby="contact-confirm-text"
+        >
+            <button type="button" class="contact-modal__close" id="contact-confirm-close-x" aria-label="Close dialog">&times;</button>
+            <p class="contact-modal__eyebrow">ENQUIRY SENT</p>
+            <h3 id="contact-confirm-title">Thank you</h3>
+            <p id="contact-confirm-text">{{ session('enquiry_sent') }}</p>
+            <button type="button" class="btn btn-accent" id="contact-confirm-close">OK</button>
+        </div>
+    </div>
+@endif
 @endsection
+
+@push('scripts')
+@if (session('enquiry_sent'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('contact-confirm-modal');
+    var closeBtn = document.getElementById('contact-confirm-close');
+    var closeX = document.getElementById('contact-confirm-close-x');
+
+    if (! modal) {
+        return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+
+    function closeModal() {
+        modal.remove();
+        document.body.style.overflow = '';
+    }
+
+    closeBtn?.addEventListener('click', closeModal);
+    closeX?.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+});
+</script>
+@endif
+@endpush

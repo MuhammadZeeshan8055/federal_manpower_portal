@@ -87,6 +87,8 @@ alwaysApply: true
 
  - **Accounts Step 6:** Payment methods + receiving accounts + client payments (private screenshot) + printable receipt PDF + simple reports (date range / by method + account)
  - **Employer Step 7:** Employer register/login → admin approve company → post jobs → admin approve jobs before public; office staff can also post/edit jobs under Employers → Jobs (live immediately, no approval); website jobs from approved posts only
+ - Website contact form saves to Visitors → Enquiries (confirmation modal; Enquiries list refreshes on its own)
+ - Table search on remaining lists (Companies, Universities, Process Statuses, Apply Leave, Accounts Reports, Employer jobs)
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

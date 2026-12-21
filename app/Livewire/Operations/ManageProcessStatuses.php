@@ -19,6 +19,8 @@ class ManageProcessStatuses extends Component
 
     public bool $is_active = true;
 
+    public string $search = '';
+
     public string $successMessage = '';
 
     public int $toastVersion = 0;
@@ -115,11 +117,16 @@ class ManageProcessStatuses extends Component
 
     public function render()
     {
+        $query = ProcessStatus::query()
+            ->orderBy('sort_order')
+            ->orderBy('name');
+
+        if (trim($this->search) !== '') {
+            $query->where('name', 'like', '%'.trim($this->search).'%');
+        }
+
         return view('livewire.operations.manage-process-statuses', [
-            'processStatuses' => ProcessStatus::query()
-                ->orderBy('sort_order')
-                ->orderBy('name')
-                ->get(),
+            'processStatuses' => $query->get(),
         ]);
     }
 

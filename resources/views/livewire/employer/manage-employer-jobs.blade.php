@@ -146,6 +146,10 @@
 
                     <div class="contact-form ep-jobs-list">
                         <h2>Your jobs</h2>
+                        <label>
+                            Search
+                            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search title, country, status">
+                        </label>
                         <div class="ep-table-wrap">
                             <table class="ep-table">
                                 <thead>

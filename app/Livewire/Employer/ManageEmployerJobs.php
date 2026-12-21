@@ -40,6 +40,8 @@ class ManageEmployerJobs extends Component
 
     public string $description = '';
 
+    public string $search = '';
+
     public ?string $poster_path = null;
 
     public $poster = null;
@@ -49,6 +51,11 @@ class ManageEmployerJobs extends Component
     public int $toastVersion = 0;
 
     public string $toastType = 'success';
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('employerJobsPage');
+    }
 
     public function mount(): void
     {
@@ -246,10 +253,20 @@ class ManageEmployerJobs extends Component
         $jobs = null;
 
         if (! $this->denied && ! $this->notApproved && auth()->user()?->employerProfile) {
-            $jobs = JobPost::query()
+            $query = JobPost::query()
                 ->where('employer_profile_id', auth()->user()->employerProfile->id)
-                ->orderByDesc('id')
-                ->paginate(10, ['*'], 'employerJobsPage');
+                ->orderByDesc('id');
+
+            if (trim($this->search) !== '') {
+                $term = '%'.trim($this->search).'%';
+                $query->where(function ($q) use ($term) {
+                    $q->where('title', 'like', $term)
+                        ->orWhere('country', 'like', $term)
+                        ->orWhere('status', 'like', $term);
+                });
+            }
+
+            $jobs = $query->paginate(10, ['*'], 'employerJobsPage');
         }
 
         return view('livewire.employer.manage-employer-jobs', [

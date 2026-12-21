@@ -11,6 +11,18 @@
                     <p class="panel__eyebrow">ACCOUNTS</p>
                     <h3>Reports</h3>
                 </div>
+
+                <label class="master-search">
+                    <span class="master-search__icon" aria-hidden="true">
+                        @include('partials.icon', ['name' => 'search'])
+                    </span>
+                    <input
+                        type="search"
+                        wire:model.live.debounce.300ms="search"
+                        placeholder="Search method or account..."
+                        aria-label="Search reports"
+                    >
+                </label>
             </div>
 
             <form class="master-form accounts-report-filters" wire:submit.prevent>

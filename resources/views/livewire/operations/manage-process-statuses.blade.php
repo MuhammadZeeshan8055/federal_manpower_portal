@@ -108,6 +108,18 @@
                     <p class="panel__eyebrow">PROCESS STATUSES</p>
                     <h3>Case stages</h3>
                 </div>
+
+                <label class="master-search">
+                    <span class="master-search__icon" aria-hidden="true">
+                        @include('partials.icon', ['name' => 'search'])
+                    </span>
+                    <input
+                        type="search"
+                        wire:model.live.debounce.300ms="search"
+                        placeholder="Search process statuses..."
+                        aria-label="Search process statuses"
+                    >
+                </label>
             </div>
 
             <div class="table-wrap">
@@ -156,7 +168,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="muted">No process statuses yet.</td>
+                                <td colspan="4" class="muted">No process statuses match this search.</td>
                             </tr>
                         @endforelse
                     </tbody>

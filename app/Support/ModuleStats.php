@@ -99,6 +99,7 @@ class ModuleStats
             'process_statuses' => 'process_statuses',
             'list' => 'visitors',
             'reminders' => 'visitors',
+            'enquiries' => 'website_enquiries',
             'payments' => 'payments',
             'payment_methods' => 'payment_methods',
             'reports' => 'account_reports',
@@ -131,6 +132,8 @@ class ModuleStats
                     $count = self::companyCount('university');
                 } elseif ($featureKey === 'reminders') {
                     $count = self::pendingReminderCount();
+                } elseif ($featureKey === 'enquiries') {
+                    $count = self::unreadEnquiryCount();
                 } elseif ($featureKey === 'leave-approvals') {
                     $count = self::pendingLeaveCount();
                 } elseif ($featureKey === 'holidays') {
@@ -168,6 +171,17 @@ class ModuleStats
         }
 
         return (int) DB::table($table)->count();
+    }
+
+    private static function unreadEnquiryCount()
+    {
+        if (! Schema::hasTable('website_enquiries')) {
+            return 0;
+        }
+
+        return (int) DB::table('website_enquiries')
+            ->where('is_read', false)
+            ->count();
     }
 
     private static function pendingReminderCount()

@@ -15,6 +15,7 @@ use App\Http\Controllers\PaymentReceiptController;
 use App\Http\Controllers\PaymentScreenshotController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SalarySlipPrintController;
+use App\Http\Controllers\WebsiteContactController;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\WorkspaceCountryController;
 use App\Livewire\Attendance\StartShift;
@@ -25,6 +26,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [WebsiteController::class, 'home'])->name('website.home');
 Route::get('/about-us', [WebsiteController::class, 'about'])->name('website.about');
 Route::get('/contact-us', [WebsiteController::class, 'contact'])->name('website.contact');
+Route::post('/contact-us', [WebsiteContactController::class, 'store'])
+    ->middleware('throttle:8,1')
+    ->name('website.contact.store');
 Route::get('/jobs', [WebsiteController::class, 'jobs'])->name('website.jobs');
 Route::get('/countries', [WebsiteController::class, 'countries'])->name('website.countries');
 Route::get('/services', [WebsiteController::class, 'services'])->name('website.services');

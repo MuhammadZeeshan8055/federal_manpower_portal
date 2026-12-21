@@ -46,6 +46,7 @@ return [
             'children' => [
                 ['key' => 'list', 'label' => 'Visitors', 'icon' => 'users'],
                 ['key' => 'reminders', 'label' => 'Reminders', 'icon' => 'bell'],
+                ['key' => 'enquiries', 'label' => 'Enquiries', 'icon' => 'document'],
             ],
         ],
         [

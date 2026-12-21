@@ -21,6 +21,8 @@ class ManageUniversities extends Component
 
     public bool $is_active = true;
 
+    public string $search = '';
+
     public string $successMessage = '';
 
     public int $toastVersion = 0;
@@ -144,6 +146,16 @@ class ManageUniversities extends Component
             ->orderBy('name');
 
         WorkspaceCountry::filterCompanies($universities);
+
+        if (trim($this->search) !== '') {
+            $term = '%'.trim($this->search).'%';
+            $universities->where(function ($q) use ($term) {
+                $q->where('name', 'like', $term)
+                    ->orWhereHas('country', function ($countryQuery) use ($term) {
+                        $countryQuery->where('name', 'like', $term);
+                    });
+            });
+        }
 
         return view('livewire.operations.manage-universities', [
             'universities' => $universities->get(),

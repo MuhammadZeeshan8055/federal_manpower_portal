@@ -21,6 +21,8 @@ class ManageCompanies extends Component
 
     public bool $is_active = true;
 
+    public string $search = '';
+
     public string $successMessage = '';
 
     public int $toastVersion = 0;
@@ -144,6 +146,16 @@ class ManageCompanies extends Component
             ->orderBy('name');
 
         WorkspaceCountry::filterCompanies($companies);
+
+        if (trim($this->search) !== '') {
+            $term = '%'.trim($this->search).'%';
+            $companies->where(function ($q) use ($term) {
+                $q->where('name', 'like', $term)
+                    ->orWhereHas('country', function ($countryQuery) use ($term) {
+                        $countryQuery->where('name', 'like', $term);
+                    });
+            });
+        }
 
         return view('livewire.operations.manage-companies', [
             'companies' => $companies->get(),

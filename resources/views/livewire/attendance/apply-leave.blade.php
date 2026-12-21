@@ -90,6 +90,18 @@
                     <p class="panel__eyebrow">MY REQUESTS</p>
                     <h3>Leave history</h3>
                 </div>
+
+                <label class="master-search">
+                    <span class="master-search__icon" aria-hidden="true">
+                        @include('partials.icon', ['name' => 'search'])
+                    </span>
+                    <input
+                        type="search"
+                        wire:model.live.debounce.300ms="search"
+                        placeholder="Search reason or status..."
+                        aria-label="Search leave history"
+                    >
+                </label>
             </div>
 
             <div class="table-wrap">

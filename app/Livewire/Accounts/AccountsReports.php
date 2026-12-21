@@ -17,6 +17,8 @@ class AccountsReports extends Component
 
     public string $payment_method_id = '';
 
+    public string $search = '';
+
     public function mount(): void
     {
         $user = auth()->user();
@@ -88,6 +90,20 @@ class AccountsReports extends Component
             }
 
             $rows = array_values($rows);
+
+            if (trim($this->search) !== '') {
+                $needle = strtolower(trim($this->search));
+                $filtered = [];
+
+                foreach ($rows as $row) {
+                    $haystack = strtolower($row['method'].' '.$row['account']);
+                    if (str_contains($haystack, $needle)) {
+                        $filtered[] = $row;
+                    }
+                }
+
+                $rows = $filtered;
+            }
 
             usort($rows, function ($a, $b) {
                 if ($a['method'] === $b['method']) {

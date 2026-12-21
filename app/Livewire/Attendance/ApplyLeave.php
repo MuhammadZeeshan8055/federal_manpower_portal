@@ -26,11 +26,18 @@ class ApplyLeave extends Component
 
     public string $reason = '';
 
+    public string $search = '';
+
     public string $successMessage = '';
 
     public int $toastVersion = 0;
 
     public string $toastType = 'success';
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('myLeavePage');
+    }
 
     public function mount(): void
     {
@@ -182,10 +189,20 @@ class ApplyLeave extends Component
         $myLeaves = null;
 
         if (! $this->denied && auth()->user()) {
-            $myLeaves = LeaveRequest::query()
+            $leaveQuery = LeaveRequest::query()
                 ->where('user_id', auth()->id())
-                ->orderByDesc('id')
-                ->paginate(10, ['*'], 'myLeavePage');
+                ->orderByDesc('id');
+
+            if (trim($this->search) !== '') {
+                $term = '%'.trim($this->search).'%';
+                $leaveQuery->where(function ($q) use ($term) {
+                    $q->where('reason', 'like', $term)
+                        ->orWhere('status', 'like', $term)
+                        ->orWhere('leave_type', 'like', $term);
+                });
+            }
+
+            $myLeaves = $leaveQuery->paginate(10, ['*'], 'myLeavePage');
         }
 
         return view('livewire.attendance.apply-leave', [

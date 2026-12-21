@@ -111,6 +111,18 @@
                     <p class="panel__eyebrow">UNIVERSITIES</p>
                     <h3>Saved list</h3>
                 </div>
+
+                <label class="master-search">
+                    <span class="master-search__icon" aria-hidden="true">
+                        @include('partials.icon', ['name' => 'search'])
+                    </span>
+                    <input
+                        type="search"
+                        wire:model.live.debounce.300ms="search"
+                        placeholder="Search universities..."
+                        aria-label="Search universities"
+                    >
+                </label>
             </div>
 
             <div class="table-wrap">
@@ -159,7 +171,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="muted">No universities yet.</td>
+                                <td colspan="4" class="muted">No universities match this search.</td>
                             </tr>
                         @endforelse
                     </tbody>

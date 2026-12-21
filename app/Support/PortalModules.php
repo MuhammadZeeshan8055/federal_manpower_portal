@@ -71,9 +71,9 @@ class PortalModules
                 }
             }
 
-            // Reminders list uses the same access as Visitors list
-            if ($moduleKey === 'visitors' && $feature['key'] === 'reminders') {
-                if ($user->canView('visitors', 'list') || $user->canView('visitors', 'reminders')) {
+            // Reminders and enquiries use the same access as Visitors list
+            if ($moduleKey === 'visitors' && in_array($feature['key'], ['reminders', 'enquiries'], true)) {
+                if ($user->canView('visitors', 'list') || $user->canView('visitors', 'reminders') || $user->canManage('visitors', 'list')) {
                     $allowedFeatures[] = $feature;
                 }
 
