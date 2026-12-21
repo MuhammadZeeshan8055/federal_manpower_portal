@@ -1187,7 +1187,8 @@ body.sidebar-collapsed {
 .data-table {
     width: 100%;
     border-collapse: collapse;
-    white-space: nowrap;
+    table-layout: fixed;
+    white-space: normal;
 }
 .data-table th {
     padding: 10px 14px;
@@ -1197,17 +1198,24 @@ body.sidebar-collapsed {
     text-transform: uppercase;
     font-size: 0.62rem;
     letter-spacing: 0.07em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
 }
 .data-table td {
     padding: 12px 14px;
     border-top: 1px solid #eff3f5;
     font-size: 0.78rem;
     color: #536878;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
 }
 .person {
     display: flex;
     align-items: center;
     gap: 9px;
+    min-width: 0;
 }
 .person__avatar {
     width: 30px;
@@ -1227,6 +1235,7 @@ body.sidebar-collapsed {
 .person > div {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 .person strong {
     color: var(--ink);
@@ -4143,7 +4152,7 @@ button.module-summary__card:disabled {
 }
 .master-row-actions {
     text-align: right;
-    white-space: nowrap;
+    white-space: normal;
 }
 .master-actions-heading {
     text-align: right !important;
@@ -4159,6 +4168,7 @@ button.module-summary__card:disabled {
     border-radius: 9px;
     font-size: 0.68rem;
     font-weight: 800;
+    white-space: nowrap;
     transition:
         transform 0.16s ease,
         color 0.16s ease,
