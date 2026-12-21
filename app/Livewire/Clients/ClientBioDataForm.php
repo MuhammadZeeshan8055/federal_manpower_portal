@@ -214,7 +214,7 @@ class ClientBioDataForm extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
-            'cnic' => ['required', 'string', 'max:30'],
+            'cnic' => ['required', 'string', 'max:30', Rule::unique('clients', 'cnic')],
             'photo' => $this->photoRules(),
         ], [], [
             'full_name' => 'name',

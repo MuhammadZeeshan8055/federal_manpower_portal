@@ -89,6 +89,8 @@ alwaysApply: true
  - **Employer Step 7:** Employer register/login → admin approve company → post jobs → admin approve jobs before public; office staff can also post/edit jobs under Employers → Jobs (live immediately, no approval); website jobs from approved posts only
  - Website contact form saves to Visitors → Enquiries (confirmation modal; Enquiries list refreshes on its own; bell notification for staff with Visitors access)
  - Table search on remaining lists (Companies, Universities, Process Statuses, Apply Leave, Accounts Reports, Employer jobs)
+ - Dashboard speed: feature screens lazy-load on open; opening a screen refreshes that screen only; Enquiries poll only while visible; header country change stays on the SPA
+ - Office checks: duplicate CNIC blocked on Add Client Continue; enquiry mark-read/delete refreshes Visitors count; bell enquiry click marks the row Read; Documents Missing pages by 12 document rows
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

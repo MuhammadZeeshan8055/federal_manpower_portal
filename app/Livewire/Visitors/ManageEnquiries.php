@@ -56,6 +56,8 @@ class ManageEnquiries extends Component
 
         $row->is_read = true;
         $row->save();
+
+        $this->dispatch('refresh-module-stats');
     }
 
     public function deleteEnquiry(int $id): void
@@ -70,6 +72,7 @@ class ManageEnquiries extends Component
         $this->toastType = 'danger';
         $this->toastVersion++;
         $this->resetPage('enquiriesPage');
+        $this->dispatch('refresh-module-stats');
     }
 
     public function render()

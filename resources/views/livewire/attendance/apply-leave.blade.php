@@ -1,7 +1,7 @@
 <div
     class="master-page"
     @if (! $denied)
-        wire:poll.10s
+        wire:poll.10s.visible
     @endif
     @portal-feature-shown.window="
         if ($event.detail && $event.detail.module === 'attendance' && $event.detail.feature === 'apply-leave') {

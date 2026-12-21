@@ -3,6 +3,7 @@
 namespace App\Livewire\Notifications;
 
 use App\Models\UserNotification;
+use App\Models\WebsiteEnquiry;
 use Livewire\Component;
 
 class NotificationBell extends Component
@@ -120,6 +121,16 @@ class NotificationBell extends Component
         }
 
         if ($row->type === 'website_enquiry') {
+            $enquiryId = (int) $row->feature_key;
+
+            if ($enquiryId > 0) {
+                WebsiteEnquiry::query()
+                    ->whereKey($enquiryId)
+                    ->update(['is_read' => true]);
+            }
+
+            $this->dispatch('refresh-module-stats');
+
             $this->js(
                 'window.dispatchEvent(new CustomEvent("portal-go", { detail: {'
                 .' module: "visitors",'

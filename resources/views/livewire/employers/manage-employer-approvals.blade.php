@@ -1,4 +1,4 @@
-<div class="master-page" wire:poll.10s>
+<div class="master-page" wire:poll.10s.visible>
     @if ($denied)
         <div class="panel empty-card">
             <h3>No access</h3>

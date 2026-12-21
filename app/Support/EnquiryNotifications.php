@@ -30,7 +30,7 @@ class EnquiryNotifications
                 'title' => $title,
                 'body' => $body,
                 'module_key' => 'visitors',
-                'feature_key' => 'enquiries',
+                'feature_key' => (string) $enquiry->id,
                 'read_at' => null,
             ]);
         }

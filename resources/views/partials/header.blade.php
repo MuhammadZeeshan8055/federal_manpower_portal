@@ -93,9 +93,10 @@
                         <img
                             class="country-dd__flag"
                             src="{{ $selectedCountry ? $selectedCountry->flagUrl() : asset('images/flags/world.svg') }}"
+                            :src="workspaceCountryFlag"
                             alt=""
                         >
-                        <span class="country-dd__name">
+                        <span class="country-dd__name" x-text="workspaceCountryName">
                             {{ $selectedCountry ? $selectedCountry->name : 'All countries' }}
                         </span>
                     </strong>
@@ -115,35 +116,28 @@
                 </div>
 
                 <div class="country-dd__list">
-                    <form
-                        method="POST"
-                        action="{{ route('workspace.country') }}"
+                    <button
+                        type="button"
+                        class="country-dd__item"
                         x-show="showCountry('All countries')"
+                        :class="{ 'country-dd__item--active': !workspaceCountryId }"
+                        @click="open = false; search = ''; setWorkspaceCountry(null)"
                     >
-                        @csrf
-                        <input type="hidden" name="country_id" value="">
-                        <button type="submit" class="country-dd__item {{ empty($workspaceCountryId) ? 'country-dd__item--active' : '' }}">
-                            <img class="country-dd__flag" src="{{ asset('images/flags/world.svg') }}" alt="">
-                            <span>All countries</span>
-                        </button>
-                    </form>
+                        <img class="country-dd__flag" src="{{ asset('images/flags/world.svg') }}" alt="">
+                        <span>All countries</span>
+                    </button>
 
                     @foreach ($countries as $country)
-                        <form
-                            method="POST"
-                            action="{{ route('workspace.country') }}"
+                        <button
+                            type="button"
+                            class="country-dd__item"
                             x-show="showCountry(@js($country->name))"
+                            :class="{ 'country-dd__item--active': workspaceCountryId === {{ (int) $country->id }} }"
+                            @click="open = false; search = ''; setWorkspaceCountry({{ (int) $country->id }})"
                         >
-                            @csrf
-                            <input type="hidden" name="country_id" value="{{ $country->id }}">
-                            <button
-                                type="submit"
-                                class="country-dd__item {{ (int) $workspaceCountryId === (int) $country->id ? 'country-dd__item--active' : '' }}"
-                            >
-                                <img class="country-dd__flag" src="{{ $country->flagUrl() }}" alt="">
-                                <span>{{ $country->name }}</span>
-                            </button>
-                        </form>
+                            <img class="country-dd__flag" src="{{ $country->flagUrl() }}" alt="">
+                            <span>{{ $country->name }}</span>
+                        </button>
                     @endforeach
 
                     <p class="country-dd__empty" x-show="search !== '' && !hasResults()" x-cloak>

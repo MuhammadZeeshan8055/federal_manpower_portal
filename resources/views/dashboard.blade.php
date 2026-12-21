@@ -75,124 +75,124 @@
         <h2 x-text="featureTitle"></h2>
     </section>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'countries'">
-        <livewire:operations.manage-countries />
+    <div class="portal-screen" data-module="operations" data-feature="countries" x-show="moduleKey === 'operations' && featureKey === 'countries'">
+        <livewire:operations.manage-countries lazy />
     </div>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'companies'">
-        <livewire:operations.manage-companies />
+    <div class="portal-screen" data-module="operations" data-feature="companies" x-show="moduleKey === 'operations' && featureKey === 'companies'">
+        <livewire:operations.manage-companies lazy />
     </div>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'universities'">
-        <livewire:operations.manage-universities />
+    <div class="portal-screen" data-module="operations" data-feature="universities" x-show="moduleKey === 'operations' && featureKey === 'universities'">
+        <livewire:operations.manage-universities lazy />
     </div>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'care_offs'">
-        <livewire:operations.manage-care-offs />
+    <div class="portal-screen" data-module="operations" data-feature="care_offs" x-show="moduleKey === 'operations' && featureKey === 'care_offs'">
+        <livewire:operations.manage-care-offs lazy />
     </div>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'trades'">
-        <livewire:operations.manage-trades />
+    <div class="portal-screen" data-module="operations" data-feature="trades" x-show="moduleKey === 'operations' && featureKey === 'trades'">
+        <livewire:operations.manage-trades lazy />
     </div>
 
-    <div x-show="moduleKey === 'operations' && featureKey === 'process_statuses'">
-        <livewire:operations.manage-process-statuses />
+    <div class="portal-screen" data-module="operations" data-feature="process_statuses" x-show="moduleKey === 'operations' && featureKey === 'process_statuses'">
+        <livewire:operations.manage-process-statuses lazy />
     </div>
 
-    <div x-show="moduleKey === 'clients' && featureKey === 'create'">
-        <livewire:clients.client-bio-data-form />
+    <div class="portal-screen" data-module="clients" data-feature="create" x-show="moduleKey === 'clients' && featureKey === 'create'">
+        <livewire:clients.client-bio-data-form lazy />
     </div>
 
-    <div x-show="moduleKey === 'clients' && featureKey === 'list'">
-        <livewire:clients.list-clients />
+    <div class="portal-screen" data-module="clients" data-feature="list" x-show="moduleKey === 'clients' && featureKey === 'list'">
+        <livewire:clients.list-clients lazy />
     </div>
 
-    <div x-show="moduleKey === 'clients' && featureKey === 'batches'">
-        <livewire:clients.manage-batches />
+    <div class="portal-screen" data-module="clients" data-feature="batches" x-show="moduleKey === 'clients' && featureKey === 'batches'">
+        <livewire:clients.manage-batches lazy />
     </div>
 
-    <div x-show="moduleKey === 'clients' && featureKey === 'documents'">
-        <livewire:clients.list-client-documents />
+    <div class="portal-screen" data-module="clients" data-feature="documents" x-show="moduleKey === 'clients' && featureKey === 'documents'">
+        <livewire:clients.list-client-documents lazy />
     </div>
 
-    <div x-show="moduleKey === 'visitors' && featureKey === 'list'">
-        <livewire:visitors.manage-visitors />
+    <div class="portal-screen" data-module="visitors" data-feature="list" x-show="moduleKey === 'visitors' && featureKey === 'list'">
+        <livewire:visitors.manage-visitors lazy />
     </div>
 
-    <div x-show="moduleKey === 'visitors' && featureKey === 'reminders'">
-        <livewire:visitors.manage-reminders />
+    <div class="portal-screen" data-module="visitors" data-feature="reminders" x-show="moduleKey === 'visitors' && featureKey === 'reminders'">
+        <livewire:visitors.manage-reminders lazy />
     </div>
 
-    <div x-show="moduleKey === 'visitors' && featureKey === 'enquiries'">
-        <livewire:visitors.manage-enquiries />
+    <div class="portal-screen" data-module="visitors" data-feature="enquiries" x-show="moduleKey === 'visitors' && featureKey === 'enquiries'">
+        <livewire:visitors.manage-enquiries lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'office-settings'">
-        <livewire:attendance.office-settings />
+    <div class="portal-screen" data-module="attendance" data-feature="office-settings" x-show="moduleKey === 'attendance' && featureKey === 'office-settings'">
+        <livewire:attendance.office-settings lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'my-daily-attendance'">
-        <livewire:attendance.my-daily-attendance />
+    <div class="portal-screen" data-module="attendance" data-feature="my-daily-attendance" x-show="moduleKey === 'attendance' && featureKey === 'my-daily-attendance'">
+        <livewire:attendance.my-daily-attendance lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'my-loans'">
-        <livewire:attendance.my-staff-loans />
+    <div class="portal-screen" data-module="attendance" data-feature="my-loans" x-show="moduleKey === 'attendance' && featureKey === 'my-loans'">
+        <livewire:attendance.my-staff-loans lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'staff-daily-attendance'">
-        <livewire:attendance.staff-daily-attendance />
+    <div class="portal-screen" data-module="attendance" data-feature="staff-daily-attendance" x-show="moduleKey === 'attendance' && featureKey === 'staff-daily-attendance'">
+        <livewire:attendance.staff-daily-attendance lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'apply-leave'">
-        <livewire:attendance.apply-leave />
+    <div class="portal-screen" data-module="attendance" data-feature="apply-leave" x-show="moduleKey === 'attendance' && featureKey === 'apply-leave'">
+        <livewire:attendance.apply-leave lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'leave-approvals'">
-        <livewire:attendance.leave-approvals />
+    <div class="portal-screen" data-module="attendance" data-feature="leave-approvals" x-show="moduleKey === 'attendance' && featureKey === 'leave-approvals'">
+        <livewire:attendance.leave-approvals lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'holidays'">
-        <livewire:attendance.manage-holidays />
+    <div class="portal-screen" data-module="attendance" data-feature="holidays" x-show="moduleKey === 'attendance' && featureKey === 'holidays'">
+        <livewire:attendance.manage-holidays lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'salary-slips'">
-        <livewire:attendance.manage-salary-slips />
+    <div class="portal-screen" data-module="attendance" data-feature="salary-slips" x-show="moduleKey === 'attendance' && featureKey === 'salary-slips'">
+        <livewire:attendance.manage-salary-slips lazy />
     </div>
 
-    <div x-show="moduleKey === 'attendance' && featureKey === 'staff-loans'">
-        <livewire:attendance.manage-staff-loans />
+    <div class="portal-screen" data-module="attendance" data-feature="staff-loans" x-show="moduleKey === 'attendance' && featureKey === 'staff-loans'">
+        <livewire:attendance.manage-staff-loans lazy />
     </div>
 
-    <div x-show="moduleKey === 'accounts' && featureKey === 'payment_methods'">
-        <livewire:accounts.manage-payment-methods />
+    <div class="portal-screen" data-module="accounts" data-feature="payment_methods" x-show="moduleKey === 'accounts' && featureKey === 'payment_methods'">
+        <livewire:accounts.manage-payment-methods lazy />
     </div>
 
-    <div x-show="moduleKey === 'accounts' && featureKey === 'payments'">
-        <livewire:accounts.manage-payments wire:key="accounts-payments-screen" />
+    <div class="portal-screen" data-module="accounts" data-feature="payments" x-show="moduleKey === 'accounts' && featureKey === 'payments'">
+        <livewire:accounts.manage-payments wire:key="accounts-payments-screen" lazy />
     </div>
 
-    <div x-show="moduleKey === 'accounts' && featureKey === 'protector_payments'">
-        <livewire:accounts.manage-protector-payments wire:key="accounts-protector-payments-screen" />
+    <div class="portal-screen" data-module="accounts" data-feature="protector_payments" x-show="moduleKey === 'accounts' && featureKey === 'protector_payments'">
+        <livewire:accounts.manage-protector-payments wire:key="accounts-protector-payments-screen" lazy />
     </div>
 
-    <div x-show="moduleKey === 'accounts' && featureKey === 'reports'">
-        <livewire:accounts.accounts-reports />
+    <div class="portal-screen" data-module="accounts" data-feature="reports" x-show="moduleKey === 'accounts' && featureKey === 'reports'">
+        <livewire:accounts.accounts-reports lazy />
     </div>
 
-    <div x-show="moduleKey === 'employers' && featureKey === 'jobs'">
-        <livewire:employers.manage-jobs wire:key="employers-jobs-screen" />
+    <div class="portal-screen" data-module="employers" data-feature="jobs" x-show="moduleKey === 'employers' && featureKey === 'jobs'">
+        <livewire:employers.manage-jobs wire:key="employers-jobs-screen" lazy />
     </div>
 
-    <div x-show="moduleKey === 'employers' && featureKey === 'approvals'">
-        <livewire:employers.manage-employer-approvals />
+    <div class="portal-screen" data-module="employers" data-feature="approvals" x-show="moduleKey === 'employers' && featureKey === 'approvals'">
+        <livewire:employers.manage-employer-approvals lazy />
     </div>
 
-    <div x-show="moduleKey === 'employers' && featureKey === 'job-approvals'">
-        <livewire:employers.manage-job-approvals />
+    <div class="portal-screen" data-module="employers" data-feature="job-approvals" x-show="moduleKey === 'employers' && featureKey === 'job-approvals'">
+        <livewire:employers.manage-job-approvals lazy />
     </div>
 
-    <div x-show="moduleKey === 'settings' && featureKey === 'users'">
-        <livewire:settings.manage-users />
+    <div class="portal-screen" data-module="settings" data-feature="users" x-show="moduleKey === 'settings' && featureKey === 'users'">
+        <livewire:settings.manage-users lazy />
     </div>
 
     <div

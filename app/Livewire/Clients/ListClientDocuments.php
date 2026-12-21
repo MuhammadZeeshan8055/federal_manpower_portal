@@ -5,6 +5,8 @@ namespace App\Livewire\Clients;
 use App\Models\Client;
 use App\Models\ClientDocument;
 use App\Support\WorkspaceCountry;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -175,10 +177,9 @@ class ListClientDocuments extends Component
             }
         });
 
-        $paginator = $clientsQuery->paginate(8, ['*'], 'docsPage');
         $rows = collect();
 
-        foreach ($paginator as $client) {
+        foreach ($clientsQuery->get() as $client) {
             $byKey = $client->documents->keyBy('doc_key');
 
             foreach ($keysToCheck as $key) {
@@ -202,8 +203,23 @@ class ListClientDocuments extends Component
             }
         }
 
+        $page = (int) $this->getPage('docsPage');
+        $perPage = 12;
+        $pageRows = $rows->forPage($page, $perPage)->values();
+
+        $paginator = new LengthAwarePaginator(
+            $pageRows,
+            $rows->count(),
+            $perPage,
+            $page,
+            [
+                'path' => Paginator::resolveCurrentPath(),
+                'pageName' => 'docsPage',
+            ]
+        );
+
         return view('livewire.clients.list-client-documents', [
-            'rows' => $rows,
+            'rows' => $pageRows,
             'paginator' => $paginator,
             'docTypes' => $this->documentRows(),
         ]);

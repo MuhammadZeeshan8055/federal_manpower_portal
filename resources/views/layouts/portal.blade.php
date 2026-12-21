@@ -39,6 +39,20 @@
         aria-label="Close navigation"
     ></button>
 
+    @php
+        $layoutCountryName = 'All countries';
+        $layoutCountryFlag = asset('images/flags/world.svg');
+
+        if (! empty($workspaceCountryId) && ! empty($countries)) {
+            foreach ($countries as $country) {
+                if ((int) $workspaceCountryId === (int) $country->id) {
+                    $layoutCountryName = $country->name;
+                    $layoutCountryFlag = $country->flagUrl();
+                    break;
+                }
+            }
+        }
+    @endphp
     <script>
         /*
          * FAST SPA (no full page reload)
@@ -69,6 +83,10 @@
                 iconPaths: @js(\App\Support\PortalIcons::paths()),
                 startModule: @js($startModule ?? ''),
                 startFeature: @js($startFeature ?? ''),
+                workspaceCountryId: @js($workspaceCountryId ? (int) $workspaceCountryId : null),
+                workspaceCountryName: @js($layoutCountryName),
+                workspaceCountryFlag: @js($layoutCountryFlag),
+                countrySaving: false,
 
                 navIcon(name) {
                     var path = this.iconPaths[name] || this.iconPaths.document || this.iconPaths.grid || '';
@@ -105,11 +123,7 @@
                             self.show(moduleKey, featureKey, true);
 
                             if (moduleKey === 'visitors' && featureKey === 'reminders' && visitorId) {
-                                self.$nextTick(function () {
-                                    window.dispatchEvent(new CustomEvent('open-visitor-reminder', {
-                                        detail: { visitorId: visitorId },
-                                    }));
-                                });
+                                self.openVisitorReminderWhenReady(visitorId);
                             }
                         });
 
@@ -120,19 +134,70 @@
                     }
                 },
 
-                // Livewire screens stay mounted; reload them so dropdown lists stay fresh
+                refreshComponent(component) {
+                    if (! component) {
+                        return;
+                    }
+
+                    if (component.isLazy && ! component.hasBeenLazyLoaded) {
+                        return;
+                    }
+
+                    if (component.$wire && typeof component.$wire.$refresh === 'function') {
+                        component.$wire.$refresh();
+                        return;
+                    }
+
+                    if (typeof component.$refresh === 'function') {
+                        component.$refresh();
+                    }
+                },
+
+                refreshLivewireIn(root) {
+                    if (! root || ! window.Livewire || typeof Livewire.all !== 'function') {
+                        return;
+                    }
+
+                    var app = this;
+
+                    Livewire.all().forEach(function (component) {
+                        try {
+                            if (component && component.el && root.contains(component.el)) {
+                                app.refreshComponent(component);
+                            }
+                        } catch (error) {
+                        }
+                    });
+                },
+
+                refreshVisibleLivewire() {
+                    if (this.screen !== 'feature' || ! this.moduleKey || ! this.featureKey) {
+                        return;
+                    }
+
+                    var panel = document.querySelector(
+                        '.portal-screen[data-module="' + this.moduleKey + '"][data-feature="' + this.featureKey + '"]'
+                    );
+
+                    if (! panel || panel.querySelector('[x-intersect]')) {
+                        return;
+                    }
+
+                    this.refreshLivewireIn(panel);
+                },
+
+                // After add/edit user, trade, company, etc. — reload mounted screens so selects stay fresh
                 refreshAllLivewire() {
                     if (! window.Livewire || typeof Livewire.all !== 'function') {
                         return;
                     }
 
+                    var app = this;
+
                     Livewire.all().forEach(function (component) {
                         try {
-                            if (component && typeof component.$refresh === 'function') {
-                                component.$refresh();
-                            }
+                            app.refreshComponent(component);
                         } catch (error) {
-                            // ignore single-component refresh errors
                         }
                     });
                 },
@@ -239,7 +304,6 @@
                         this.setUrl();
                     }
 
-                    // Livewire screens stay mounted (Alpine x-show) — reload lists on open
                     var app = this;
                     this.$nextTick(function () {
                         window.dispatchEvent(new CustomEvent('portal-feature-shown', {
@@ -248,7 +312,7 @@
                                 feature: featureKey,
                             },
                         }));
-                        app.refreshAllLivewire();
+                        app.refreshVisibleLivewire();
                     });
                 },
 
@@ -343,6 +407,52 @@
                     });
                 },
 
+                clientsListIsReady() {
+                    var panel = document.querySelector('.portal-screen[data-module="clients"][data-feature="list"]');
+
+                    return !!(panel && panel.querySelector('.master-page'));
+                },
+
+                remindersListIsReady() {
+                    var panel = document.querySelector('.portal-screen[data-module="visitors"][data-feature="reminders"]');
+
+                    return !!(panel && panel.querySelector('.master-page'));
+                },
+
+                openVisitorReminderWhenReady(visitorId) {
+                    var app = this;
+                    var tries = 0;
+
+                    function tryOpen() {
+                        if (app.remindersListIsReady() || tries >= 20) {
+                            window.dispatchEvent(new CustomEvent('open-visitor-reminder', {
+                                detail: { visitorId: visitorId },
+                            }));
+                            return;
+                        }
+
+                        tries++;
+                        setTimeout(tryOpen, 150);
+                    }
+
+                    this.$nextTick(tryOpen);
+                },
+
+                sendClientFilters(statusId, label, batchId, batchLabel) {
+                    window.dispatchEvent(new CustomEvent('clients-filter-status', {
+                        detail: {
+                            id: statusId || '',
+                            label: label || '',
+                        },
+                    }));
+                    window.dispatchEvent(new CustomEvent('clients-filter-batch', {
+                        detail: {
+                            id: batchId || '',
+                            label: batchLabel || '',
+                        },
+                    }));
+                },
+
                 filterClients(statusId, label, batchId, batchLabel) {
                     if (batchLabel) {
                         this.featureTitle = batchLabel;
@@ -350,19 +460,59 @@
                         this.featureTitle = label;
                     }
 
-                    this.$nextTick(function () {
-                        window.dispatchEvent(new CustomEvent('clients-filter-status', {
-                            detail: {
-                                id: statusId || '',
-                                label: label || '',
-                            },
-                        }));
-                        window.dispatchEvent(new CustomEvent('clients-filter-batch', {
-                            detail: {
-                                id: batchId || '',
-                                label: batchLabel || '',
-                            },
-                        }));
+                    var app = this;
+                    var tries = 0;
+
+                    function trySend() {
+                        if (app.clientsListIsReady() || tries >= 20) {
+                            app.sendClientFilters(statusId, label, batchId, batchLabel);
+                            return;
+                        }
+
+                        tries++;
+                        setTimeout(trySend, 150);
+                    }
+
+                    this.$nextTick(trySend);
+                },
+
+                setWorkspaceCountry(countryId) {
+                    if (this.countrySaving) {
+                        return;
+                    }
+
+                    var app = this;
+                    var token = document.querySelector('meta[name="csrf-token"]');
+
+                    this.countrySaving = true;
+
+                    fetch('{{ route('workspace.country') }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': token ? token.getAttribute('content') : '',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({
+                            country_id: countryId || null,
+                        }),
+                    }).then(function (response) {
+                        if (! response.ok) {
+                            throw new Error('Country update failed');
+                        }
+
+                        return response.json();
+                    }).then(function (data) {
+                        app.workspaceCountryId = data.country_id || null;
+                        app.workspaceCountryName = data.name || 'All countries';
+                        app.workspaceCountryFlag = data.flag_url || '';
+                        app.refreshStats();
+                        app.refreshVisibleLivewire();
+                    }).catch(function () {
+                    }).finally(function () {
+                        app.countrySaving = false;
                     });
                 },
 
