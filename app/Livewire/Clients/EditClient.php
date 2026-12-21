@@ -11,9 +11,11 @@ use App\Models\Country;
 use App\Models\Payment;
 use App\Models\ProcessStatus;
 use App\Models\Trade;
+use App\Livewire\Concerns\AddsMastersFromDropdown;
 use App\Support\ClientCountryConvert;
 use App\Support\ClientPrivateFiles;
 use App\Support\PortalRefresh;
+use App\Support\QuickMasterAdd;
 use App\Support\WorkspaceCountry;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +27,7 @@ use Livewire\WithFileUploads;
 
 class EditClient extends Component
 {
+    use AddsMastersFromDropdown;
     use WithFileUploads;
 
     public function updated($name, $value): void
@@ -489,6 +492,7 @@ class EditClient extends Component
                 ->values(),
             'careOffs' => CareOff::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
             'processStatuses' => ProcessStatus::query()->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
+            'canAddMaster' => QuickMasterAdd::canAddFromClientForm(auth()->user()),
             'documents' => $this->documentRows(),
             'payments' => $payments,
             'age' => $this->age,

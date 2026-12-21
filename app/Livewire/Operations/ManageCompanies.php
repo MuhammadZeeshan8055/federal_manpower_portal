@@ -4,6 +4,7 @@ namespace App\Livewire\Operations;
 
 use App\Models\Company;
 use App\Models\Country;
+use App\Livewire\Concerns\AddsMastersFromDropdown;
 use App\Support\PortalRefresh;
 use App\Support\WorkspaceCountry;
 use Illuminate\Validation\Rule;
@@ -12,6 +13,7 @@ use Livewire\WithPagination;
 
 class ManageCompanies extends Component
 {
+    use AddsMastersFromDropdown;
     use WithPagination;
 
     protected string $paginationTheme = 'portal';

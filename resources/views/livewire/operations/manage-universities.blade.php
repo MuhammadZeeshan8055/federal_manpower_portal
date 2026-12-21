@@ -80,6 +80,7 @@
                     @include('partials.searchable-country', [
                         'countries' => $countryOptions,
                         'selectedId' => $country_id,
+                        'canAdd' => true,
                     ])
                     @error('country_id') <span class="master-error">{{ $message }}</span> @enderror
                 </label>

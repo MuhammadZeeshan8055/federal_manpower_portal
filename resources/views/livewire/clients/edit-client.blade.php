@@ -59,6 +59,9 @@
                             'placeholder' => 'Select trade',
                             'searchPlaceholder' => 'Search trade...',
                             'emptyText' => 'No trade found',
+                            'addKind' => 'trade',
+                            'canAdd' => $canAddMaster,
+                            'addLabel' => 'Add trade',
                         ])
                     </label>
                     <label>
@@ -70,6 +73,9 @@
                             'placeholder' => 'Select country',
                             'searchPlaceholder' => 'Search country...',
                             'emptyText' => 'No country found',
+                            'addKind' => 'country',
+                            'canAdd' => $canAddMaster,
+                            'addLabel' => 'Add country',
                         ])
                     </label>
                 </div>
@@ -250,6 +256,9 @@
                                         'placeholder' => 'Select care off',
                                         'searchPlaceholder' => 'Search care off...',
                                         'emptyText' => 'No care off found',
+                                        'addKind' => 'care_off',
+                                        'canAdd' => $canAddMaster,
+                                        'addLabel' => 'Add care off',
                                     ])
                                     @error('care_off_id') <span class="master-error">{{ $message }}</span> @enderror
                                 </label>
@@ -263,6 +272,9 @@
                                     'placeholder' => 'Select company',
                                     'searchPlaceholder' => 'Search company...',
                                     'emptyText' => 'No company found',
+                                    'addKind' => 'company',
+                                    'canAdd' => $canAddMaster,
+                                    'addLabel' => 'Add company',
                                 ])
                             </label>
                             <label>
@@ -274,6 +286,9 @@
                                     'placeholder' => 'Select batch number',
                                     'searchPlaceholder' => 'Search batch number...',
                                     'emptyText' => 'No batch found',
+                                    'addKind' => 'batch',
+                                    'canAdd' => $canAddMaster,
+                                    'addLabel' => 'Add batch',
                                 ])
                                 @error('batch_id') <span class="master-error">{{ $message }}</span> @enderror
                             </label>
@@ -286,6 +301,9 @@
                                     'placeholder' => 'Select status',
                                     'searchPlaceholder' => 'Search status...',
                                     'emptyText' => 'No status found',
+                                    'addKind' => 'process_status',
+                                    'canAdd' => $canAddMaster,
+                                    'addLabel' => 'Add status',
                                 ])
                             </label>
                             <label>
@@ -409,12 +427,10 @@
                     <p class="confirm-modal__eyebrow">COUNTRY CHANGE</p>
                     <h3 id="convert-country-title">Converted, or just fixing country?</h3>
                     <p id="convert-country-description">
-                        Country is changing from
                         <strong>{{ $convertFromName }}</strong>
                         to
                         <strong>{{ $convertToName }}</strong>.
-                        Choose Converted only if the person moved to a new destination.
-                        Choose Just update if the old country was entered by mistake.
+                        Converted if they moved. Just update if the old country was wrong.
                     </p>
 
                     <div class="confirm-modal__actions" style="flex-wrap:wrap;">

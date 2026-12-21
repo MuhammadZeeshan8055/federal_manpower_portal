@@ -1,4 +1,5 @@
 @php
+    $canAdd = (bool) ($canAdd ?? false);
     $countriesJson = $countries->map(fn ($country) => [
         'id' => (string) $country->id,
         'name' => $country->name,
@@ -14,6 +15,10 @@
     x-data="{
         open: false,
         search: '',
+        addCode: '',
+        addError: '',
+        adding: false,
+        canAdd: @js($canAdd),
         selectedId: @js((string) $selectedId),
         options: @js($countriesJson),
         labelFor(id) {
@@ -55,26 +60,95 @@
             }
             return false;
         },
+        typedName() {
+            return this.search.trim();
+        },
+        exactMatch() {
+            var typed = this.typedName().toLowerCase();
+            if (typed === '') {
+                return false;
+            }
+            for (var i = 0; i < this.options.length; i++) {
+                if (this.options[i].name.toLowerCase() === typed) {
+                    return true;
+                }
+            }
+            return false;
+        },
+        canShowAdd() {
+            return this.canAdd && this.typedName() !== '' && ! this.exactMatch();
+        },
+        rememberOption(option) {
+            for (var i = 0; i < this.options.length; i++) {
+                if (this.options[i].id === String(option.id)) {
+                    return;
+                }
+            }
+            this.options.push({
+                id: String(option.id),
+                name: option.name,
+                code: option.code || '',
+                flag: option.flag || '',
+                active: option.active !== false,
+            });
+            this.options.sort(function (a, b) {
+                return a.name.localeCompare(b.name);
+            });
+        },
         pick(id) {
             this.selectedId = String(id);
             $wire.set('country_id', String(id));
             this.open = false;
             this.search = '';
+            this.addCode = '';
+            this.addError = '';
         },
         clear() {
             this.selectedId = '';
             $wire.set('country_id', '');
             this.open = false;
             this.search = '';
+            this.addCode = '';
+            this.addError = '';
+        },
+        async addNew() {
+            if (! this.canShowAdd() || this.adding) {
+                return;
+            }
+            this.adding = true;
+            this.addError = '';
+            var result = await $wire.addMasterFromDropdown('country', this.typedName(), this.addCode.trim());
+            this.adding = false;
+            if (! result || ! result.ok) {
+                this.addError = (result && result.error) ? result.error : 'Could not add this country.';
+                return;
+            }
+            this.rememberOption(result);
+            window.dispatchEvent(new CustomEvent('master-option-added', {
+                detail: {
+                    kind: 'country',
+                    id: result.id,
+                    name: result.name,
+                    code: result.code,
+                    flag: result.flag,
+                    active: result.active,
+                }
+            }));
+            this.pick(result.id);
         }
     }"
     x-init="$wire.$watch('country_id', value => { selectedId = value ? String(value) : ''; })"
-    @click.outside="open = false; search = ''"
+    @click.outside="open = false; search = ''; addCode = ''; addError = ''"
+    @master-option-added.window="
+        if ($event.detail && $event.detail.kind === 'country') {
+            rememberOption($event.detail);
+        }
+    "
 >
     <button
         type="button"
         class="search-select__button"
-        @click="open = !open; if (open) { search = ''; $nextTick(() => $refs.countrySearch.focus()); }"
+        @click="open = !open; if (open) { search = ''; addCode = ''; addError = ''; $nextTick(() => $refs.countrySearch.focus()); }"
         :aria-expanded="open.toString()"
     >
         <span class="search-select__leading">
@@ -106,6 +180,7 @@
                 x-model="search"
                 placeholder="Search country..."
                 autocomplete="off"
+                @keydown.enter.prevent="canShowAdd() ? addNew() : null"
             >
         </div>
 
@@ -142,7 +217,28 @@
                 </button>
             </template>
 
-            <p class="search-select__empty" x-show="search !== '' && !hasResults()" x-cloak>
+            <div class="search-select__add" x-show="canShowAdd()" x-cloak>
+                <input
+                    type="text"
+                    class="search-select__add-code"
+                    x-model="addCode"
+                    maxlength="20"
+                    placeholder="Code, e.g. AE"
+                    autocomplete="off"
+                    @keydown.enter.prevent="addNew()"
+                >
+                <button
+                    type="button"
+                    class="search-select__add-btn"
+                    @click="addNew()"
+                    :disabled="adding"
+                >
+                    <span x-text="adding ? 'Adding...' : ('Add “' + typedName() + '”')"></span>
+                </button>
+                <p class="search-select__add-error" x-show="addError !== ''" x-text="addError"></p>
+            </div>
+
+            <p class="search-select__empty" x-show="!canShowAdd() && search !== '' && !hasResults()" x-cloak>
                 No country found
             </p>
         </div>

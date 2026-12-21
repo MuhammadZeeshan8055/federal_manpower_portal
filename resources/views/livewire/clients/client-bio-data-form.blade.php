@@ -36,7 +36,7 @@
             </div>
         @endif
 
-        <section class="panel bio-panel">
+        <section class="panel bio-panel" wire:key="add-client-form-{{ $formResetKey }}">
             <div class="bio-toolbar">
                 <div class="bio-toolbar__job">
                     <label>
@@ -48,6 +48,9 @@
                             'placeholder' => 'Select trade',
                             'searchPlaceholder' => 'Search trade...',
                             'emptyText' => 'No trade found',
+                            'addKind' => 'trade',
+                            'canAdd' => $canAddMaster,
+                            'addLabel' => 'Add trade',
                         ])
                     </label>
                     <label>
@@ -59,10 +62,21 @@
                             'placeholder' => 'Select country',
                             'searchPlaceholder' => 'Search country...',
                             'emptyText' => 'No country found',
+                            'addKind' => 'country',
+                            'canAdd' => $canAddMaster,
+                            'addLabel' => 'Add country',
                         ])
                     </label>
                 </div>
                 <div class="bio-print-actions">
+                    <button
+                        type="button"
+                        class="button button--ghost"
+                        wire:click="cancelForm"
+                        wire:confirm="Clear this form and start a new Add Client?"
+                    >
+                        Cancel
+                    </button>
                     @if ($lastSavedClientId)
                         <a class="button button--ghost" href="{{ route('clients.print', $lastSavedClientId) }}" target="_blank">Print</a>
                     @else
@@ -191,6 +205,14 @@
                                 </label>
                             </div>
                             <div class="bio-form__actions">
+                                <button
+                                    type="button"
+                                    class="button button--ghost"
+                                    wire:click="cancelForm"
+                                    wire:confirm="Clear this form and start a new Add Client?"
+                                >
+                                    Cancel
+                                </button>
                                 <button type="button" class="button button--soft" wire:click="continuePersonal">
                                     Continue
                                 </button>
@@ -239,6 +261,14 @@
                                 </label>
                             </div>
                             <div class="bio-form__actions">
+                                <button
+                                    type="button"
+                                    class="button button--ghost"
+                                    wire:click="cancelForm"
+                                    wire:confirm="Clear this form and start a new Add Client?"
+                                >
+                                    Cancel
+                                </button>
                                 <button type="button" class="button button--soft" wire:click="continuePassport">
                                     Continue
                                 </button>
@@ -294,6 +324,14 @@
                             @include('partials.client-experience-rows')
 
                             <div class="bio-form__actions">
+                                <button
+                                    type="button"
+                                    class="button button--ghost"
+                                    wire:click="cancelForm"
+                                    wire:confirm="Clear this form and start a new Add Client?"
+                                >
+                                    Cancel
+                                </button>
                                 <button type="button" class="button button--soft" wire:click="continueEducation">
                                     Continue
                                 </button>
@@ -335,6 +373,9 @@
                                             'placeholder' => 'Select care off',
                                             'searchPlaceholder' => 'Search care off...',
                                             'emptyText' => 'No care off found',
+                                            'addKind' => 'care_off',
+                                            'canAdd' => $canAddMaster,
+                                            'addLabel' => 'Add care off',
                                         ])
                                         @error('care_off_id') <span class="master-error">{{ $message }}</span> @enderror
                                     </label>
@@ -349,6 +390,9 @@
                                         'placeholder' => 'Select company',
                                         'searchPlaceholder' => 'Search company...',
                                         'emptyText' => 'No company found',
+                                        'addKind' => 'company',
+                                        'canAdd' => $canAddMaster,
+                                        'addLabel' => 'Add company',
                                     ])
                                 </label>
                                 <label>
@@ -360,6 +404,9 @@
                                         'placeholder' => 'Select batch number',
                                         'searchPlaceholder' => 'Search batch number...',
                                         'emptyText' => 'No batch found',
+                                        'addKind' => 'batch',
+                                        'canAdd' => $canAddMaster,
+                                        'addLabel' => 'Add batch',
                                     ])
                                     @error('batch_id') <span class="master-error">{{ $message }}</span> @enderror
                                 </label>
@@ -372,10 +419,21 @@
                                         'placeholder' => 'Select status',
                                         'searchPlaceholder' => 'Search status...',
                                         'emptyText' => 'No status found',
+                                        'addKind' => 'process_status',
+                                        'canAdd' => $canAddMaster,
+                                        'addLabel' => 'Add status',
                                     ])
                                 </label>
                             </div>
                             <div class="bio-form__actions">
+                                <button
+                                    type="button"
+                                    class="button button--ghost"
+                                    wire:click="cancelForm"
+                                    wire:confirm="Clear this form and start a new Add Client?"
+                                >
+                                    Cancel
+                                </button>
                                 <button type="button" class="button button--soft" wire:click="continueCase">
                                     Continue
                                 </button>
@@ -439,6 +497,14 @@
                                 </table>
                             </div>
                             <div class="bio-form__actions">
+                                <button
+                                    type="button"
+                                    class="button button--ghost"
+                                    wire:click="cancelForm"
+                                    wire:confirm="Clear this form and start a new Add Client?"
+                                >
+                                    Cancel
+                                </button>
                                 <button type="button" class="button button--soft" wire:click="saveClient">
                                     Save client
                                 </button>

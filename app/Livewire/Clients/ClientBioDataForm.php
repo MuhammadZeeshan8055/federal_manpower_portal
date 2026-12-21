@@ -10,8 +10,10 @@ use App\Models\Company;
 use App\Models\Country;
 use App\Models\ProcessStatus;
 use App\Models\Trade;
+use App\Livewire\Concerns\AddsMastersFromDropdown;
 use App\Support\ClientPrivateFiles;
 use App\Support\PortalRefresh;
+use App\Support\QuickMasterAdd;
 use App\Support\WorkspaceCountry;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +24,7 @@ use Livewire\WithFileUploads;
 
 class ClientBioDataForm extends Component
 {
+    use AddsMastersFromDropdown;
     use WithFileUploads;
 
     public function updated($name, $value): void
@@ -167,6 +170,8 @@ class ClientBioDataForm extends Component
 
     public ?int $lastSavedClientId = null;
 
+    public int $formResetKey = 0;
+
     public function mount(): void
     {
         $user = auth()->user();
@@ -273,6 +278,17 @@ class ClientBioDataForm extends Component
         $this->openCase = false;
         $this->unlockedDocuments = true;
         $this->openDocuments = true;
+    }
+
+    public function cancelForm(): void
+    {
+        if ($this->denied) {
+            return;
+        }
+
+        $this->lastSavedClientId = null;
+        $this->successMessage = '';
+        $this->resetForm();
     }
 
     public function saveClient(): void
@@ -477,6 +493,7 @@ class ClientBioDataForm extends Component
                 ->values(),
             'careOffs' => CareOff::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
             'processStatuses' => ProcessStatus::query()->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get(['id', 'name']),
+            'canAddMaster' => QuickMasterAdd::canAddFromClientForm(auth()->user()),
             'documents' => $this->documentRows(),
             'age' => $this->age,
             'maxUploadMb' => max(1, (int) ceil(ClientPrivateFiles::uploadMaxKilobytes() / 1024)),
@@ -543,6 +560,7 @@ class ClientBioDataForm extends Component
         $this->unlockedDocuments = false;
         $this->resetDocumentChecks();
         $this->resetValidation();
+        $this->formResetKey++;
     }
 
     private function resetDocumentChecks(): void
