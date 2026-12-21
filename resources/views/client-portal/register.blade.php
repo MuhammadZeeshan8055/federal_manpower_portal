@@ -10,7 +10,7 @@
             <div class="cp-auth__visual-copy"><span class="cp-auth__eyebrow">Start your application</span><h1>Build a profile that opens doors.</h1><p>Register once, share your experience and be prepared for suitable overseas career opportunities.</p><ul class="cp-auth__benefits"><li>One complete profile</li><li>Clear application steps</li><li>Ongoing candidate support</li></ul></div>
         </section>
         <section class="cp-auth__panel"><div class="cp-auth__form-wrap">
-            <div class="cp-auth__brand"><img src="{{ asset('images/federal-group-logo.png') }}" alt="Federal Group of Companies"><span>Applicant portal</span></div>
+            <a class="cp-auth__brand" href="{{ route('website.home') }}"><img src="{{ asset('images/federal-group-logo.png') }}" alt="Federal Group of Companies"><span>Applicant portal</span></a>
             <div class="cp-auth__form-head"><span class="cp-auth__eyebrow">Applicant registration</span><h2>Create your profile</h2><p>Set up your secure account to complete your bio data and track your application.</p></div>
             <form method="POST" action="{{ route('client-portal.register') }}">@csrf
                 <div class="cp-field"><label for="name">Full name</label><input id="name" type="text" name="name" value="{{ old('name') }}" placeholder="Enter your full name" required autofocus autocomplete="name">@error('name') <p class="cp-error">{{ $message }}</p> @enderror</div>

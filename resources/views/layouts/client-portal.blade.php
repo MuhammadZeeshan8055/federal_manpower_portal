@@ -605,9 +605,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 20px;
+            color: inherit;
+            text-decoration: none;
         }
 
-        .cp-auth__brand img { width: 185px; height: auto; }
+        .cp-auth__brand img { width: 185px; height: auto; display: block; }
 
         .cp-auth__brand span {
             padding: 7px 11px;
