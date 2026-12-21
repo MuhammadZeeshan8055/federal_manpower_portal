@@ -177,6 +177,8 @@
                     </tbody>
                 </table>
             </div>
+
+            {{ $universities->links() }}
         </section>
 
         <template x-teleport="body">

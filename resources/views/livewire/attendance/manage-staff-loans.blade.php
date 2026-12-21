@@ -234,6 +234,10 @@
                             </tbody>
                         </table>
                     </div>
+
+                    @if ($summaryPaginator)
+                        {{ $summaryPaginator->links() }}
+                    @endif
                 @else
                     <div class="loan-details-summary">
                         <div>

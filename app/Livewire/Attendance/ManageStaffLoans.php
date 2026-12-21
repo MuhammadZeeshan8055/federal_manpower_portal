@@ -5,6 +5,8 @@ namespace App\Livewire\Attendance;
 use App\Models\StaffLoan;
 use App\Models\StaffLoanPayment;
 use App\Models\User;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -66,16 +68,19 @@ class ManageStaffLoans extends Component
     public function updatedSearch(): void
     {
         $this->resetPage('loansPage');
+        $this->resetPage('loanSummaryPage');
     }
 
     public function updatedFilterStaffId(): void
     {
         $this->resetPage('loansPage');
+        $this->resetPage('loanSummaryPage');
     }
 
     public function updatedFilterBalance(): void
     {
         $this->resetPage('loansPage');
+        $this->resetPage('loanSummaryPage');
     }
 
     public function clearFilters(): void
@@ -84,6 +89,7 @@ class ManageStaffLoans extends Component
         $this->filterStaffId = '';
         $this->filterBalance = '';
         $this->resetPage('loansPage');
+        $this->resetPage('loanSummaryPage');
     }
 
     public function showSummary(): void
@@ -234,6 +240,7 @@ class ManageStaffLoans extends Component
     public function render()
     {
         $summaryRows = [];
+        $summaryPaginator = null;
         $loans = null;
         $returns = collect();
         $detailsStaffName = null;
@@ -274,6 +281,24 @@ class ManageStaffLoans extends Component
                     $collectiveTotalReturned = round($returned, 2);
                     $collectiveRemaining = round($remaining, 2);
                 }
+
+                $page = (int) $this->getPage('loanSummaryPage');
+                $perPage = 12;
+                $allRows = collect($summaryRows);
+                $pageRows = $allRows->forPage($page, $perPage)->values();
+
+                $summaryPaginator = new LengthAwarePaginator(
+                    $pageRows,
+                    $allRows->count(),
+                    $perPage,
+                    $page,
+                    [
+                        'path' => Paginator::resolveCurrentPath(),
+                        'pageName' => 'loanSummaryPage',
+                    ]
+                );
+
+                $summaryRows = $pageRows;
             }
 
             if ($this->viewMode === 'details' && $this->detailsUserId) {
@@ -311,6 +336,7 @@ class ManageStaffLoans extends Component
 
         return view('livewire.attendance.manage-staff-loans', [
             'summaryRows' => $summaryRows,
+            'summaryPaginator' => $summaryPaginator,
             'loans' => $loans,
             'returns' => $returns,
             'detailsStaffName' => $detailsStaffName,

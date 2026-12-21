@@ -5,10 +5,17 @@ namespace App\Livewire\Accounts;
 use App\Models\Payment;
 use App\Models\PaymentMethod;
 use App\Support\WorkspaceCountry;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class AccountsReports extends Component
 {
+    use WithPagination;
+
+    protected string $paginationTheme = 'portal';
+
     public bool $denied = false;
 
     public string $date_from = '';
@@ -33,11 +40,32 @@ class AccountsReports extends Component
         $this->date_to = now()->toDateString();
     }
 
+    public function updatedSearch(): void
+    {
+        $this->resetPage('reportsPage');
+    }
+
+    public function updatedDateFrom(): void
+    {
+        $this->resetPage('reportsPage');
+    }
+
+    public function updatedDateTo(): void
+    {
+        $this->resetPage('reportsPage');
+    }
+
+    public function updatedPaymentMethodId(): void
+    {
+        $this->resetPage('reportsPage');
+    }
+
     public function render()
     {
         $totalAmount = 0.0;
         $paymentCount = 0;
         $rows = [];
+        $paginator = null;
         $methods = collect();
 
         if (! $this->denied) {
@@ -112,12 +140,31 @@ class AccountsReports extends Component
 
                 return strcmp($a['method'], $b['method']);
             });
+
+            $page = (int) $this->getPage('reportsPage');
+            $perPage = 12;
+            $allRows = collect($rows);
+            $pageRows = $allRows->forPage($page, $perPage)->values();
+
+            $paginator = new LengthAwarePaginator(
+                $pageRows,
+                $allRows->count(),
+                $perPage,
+                $page,
+                [
+                    'path' => Paginator::resolveCurrentPath(),
+                    'pageName' => 'reportsPage',
+                ]
+            );
+
+            $rows = $pageRows;
         }
 
         return view('livewire.accounts.accounts-reports', [
             'totalAmount' => round($totalAmount, 2),
             'paymentCount' => $paymentCount,
             'rows' => $rows,
+            'paginator' => $paginator,
             'methods' => $methods,
         ]);
     }

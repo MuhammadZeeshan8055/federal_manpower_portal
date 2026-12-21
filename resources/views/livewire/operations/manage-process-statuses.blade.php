@@ -174,6 +174,8 @@
                     </tbody>
                 </table>
             </div>
+
+            {{ $processStatuses->links() }}
         </section>
 
         <template x-teleport="body">

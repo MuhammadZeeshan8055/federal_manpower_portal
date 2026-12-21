@@ -8,9 +8,14 @@ use App\Support\PortalRefresh;
 use App\Support\WorkspaceCountry;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ManageCompanies extends Component
 {
+    use WithPagination;
+
+    protected string $paginationTheme = 'portal';
+
     public bool $denied = false;
 
     public ?int $editingId = null;
@@ -41,6 +46,11 @@ class ManageCompanies extends Component
         if ($workspaceCountry) {
             $this->country_id = (string) $workspaceCountry;
         }
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('companiesPage');
     }
 
     public function editCompany(int $id): void
@@ -158,7 +168,7 @@ class ManageCompanies extends Component
         }
 
         return view('livewire.operations.manage-companies', [
-            'companies' => $companies->get(),
+            'companies' => $companies->paginate(10, ['*'], 'companiesPage'),
             'countryOptions' => Country::query()
                 ->orderByDesc('is_active')
                 ->orderBy('name')

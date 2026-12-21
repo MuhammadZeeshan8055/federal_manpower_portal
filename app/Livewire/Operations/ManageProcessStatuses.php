@@ -6,9 +6,14 @@ use App\Models\ProcessStatus;
 use App\Support\PortalRefresh;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ManageProcessStatuses extends Component
 {
+    use WithPagination;
+
+    protected string $paginationTheme = 'portal';
+
     public bool $denied = false;
 
     public ?int $editingId = null;
@@ -34,6 +39,11 @@ class ManageProcessStatuses extends Component
         if (! $user || ! $user->canManage('operations', 'process_statuses')) {
             $this->denied = true;
         }
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('processStatusesPage');
     }
 
     public function editProcessStatus(int $id): void
@@ -126,7 +136,7 @@ class ManageProcessStatuses extends Component
         }
 
         return view('livewire.operations.manage-process-statuses', [
-            'processStatuses' => $query->get(),
+            'processStatuses' => $query->paginate(10, ['*'], 'processStatusesPage'),
         ]);
     }
 

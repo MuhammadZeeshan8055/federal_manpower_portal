@@ -202,6 +202,10 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($methods)
+                {{ $methods->links() }}
+            @endif
         </section>
     @endif
 </div>

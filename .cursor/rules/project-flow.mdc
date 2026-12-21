@@ -91,6 +91,7 @@ alwaysApply: true
  - Table search on remaining lists (Companies, Universities, Process Statuses, Apply Leave, Accounts Reports, Employer jobs)
  - Dashboard speed: feature screens lazy-load on open; opening a screen refreshes that screen only; Enquiries poll only while visible; header country change stays on the SPA
  - Office checks: duplicate CNIC blocked on Add Client Continue; enquiry mark-read/delete refreshes Visitors count; bell enquiry click marks the row Read; Documents Missing pages by 12 document rows
+ - Table pagination on remaining lists: Companies, Universities, Process Statuses, Payment Methods, Reports, Staff Loans summary
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

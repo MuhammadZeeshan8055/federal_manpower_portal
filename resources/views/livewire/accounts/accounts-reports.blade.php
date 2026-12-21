@@ -82,6 +82,10 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($paginator)
+                {{ $paginator->links() }}
+            @endif
         </section>
     @endif
 </div>

@@ -177,6 +177,8 @@
                     </tbody>
                 </table>
             </div>
+
+            {{ $companies->links() }}
         </section>
 
         <template x-teleport="body">

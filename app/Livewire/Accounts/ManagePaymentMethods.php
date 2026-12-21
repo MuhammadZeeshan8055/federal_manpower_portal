@@ -5,9 +5,14 @@ namespace App\Livewire\Accounts;
 use App\Models\PaymentAccount;
 use App\Models\PaymentMethod;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ManagePaymentMethods extends Component
 {
+    use WithPagination;
+
+    protected string $paginationTheme = 'portal';
+
     public bool $denied = false;
 
     public bool $canManage = false;
@@ -49,6 +54,11 @@ class ManagePaymentMethods extends Component
         }
 
         $this->canManage = $user->canManage('accounts', 'payment_methods');
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('methodsPage');
     }
 
     public function editMethod(int $id): void
@@ -263,7 +273,7 @@ class ManagePaymentMethods extends Component
 
     public function render()
     {
-        $methods = collect();
+        $methods = null;
 
         if (! $this->denied) {
             $query = PaymentMethod::query()
@@ -283,7 +293,7 @@ class ManagePaymentMethods extends Component
                 });
             }
 
-            $methods = $query->get();
+            $methods = $query->paginate(12, ['*'], 'methodsPage');
         }
 
         $methodOptions = PaymentMethod::query()

@@ -8,9 +8,14 @@ use App\Support\PortalRefresh;
 use App\Support\WorkspaceCountry;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ManageUniversities extends Component
 {
+    use WithPagination;
+
+    protected string $paginationTheme = 'portal';
+
     public bool $denied = false;
 
     public ?int $editingId = null;
@@ -41,6 +46,11 @@ class ManageUniversities extends Component
         if ($workspaceCountry) {
             $this->country_id = (string) $workspaceCountry;
         }
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->resetPage('universitiesPage');
     }
 
     public function editUniversity(int $id): void
@@ -158,7 +168,7 @@ class ManageUniversities extends Component
         }
 
         return view('livewire.operations.manage-universities', [
-            'universities' => $universities->get(),
+            'universities' => $universities->paginate(10, ['*'], 'universitiesPage'),
             'countryOptions' => Country::query()
                 ->orderByDesc('is_active')
                 ->orderBy('name')
