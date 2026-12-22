@@ -30,6 +30,10 @@ Live should be: main domain → document root = **`public/`**.
 - `AppServiceProvider` `URL::forceRootUrl()` — OK; follows `APP_URL`
 - Private client files under `storage/app/private` — never public disk
 
+## Demo subdirectory (`/federalmanpower`)
+
+Home page `Method Not Allowed` with other pages working means routes are cached on Laravel 12. Upload the current `public/index.php`, or run `php artisan route:clear`.
+
 ## After deploy — smoke test
 
 Login, clients, document download, portal apply, employer jobs, payments receipt PDF.
