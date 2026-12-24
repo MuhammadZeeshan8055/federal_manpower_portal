@@ -5771,6 +5771,23 @@ button.module-summary__card:disabled {
 .user-modal__wfh {
     margin: 14px 0 12px;
 }
+.user-staff-details {
+    margin-top: 16px;
+}
+.user-staff-details .user-modal__grid {
+    margin-top: 10px;
+}
+.user-staff-details__phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.user-staff-details__phone input {
+    flex: 1;
+}
+.user-staff-details__add {
+    margin-top: 8px;
+}
 .user-perms {
     margin-top: 18px;
 }

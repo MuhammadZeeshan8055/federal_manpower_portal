@@ -15,6 +15,7 @@ use App\Http\Controllers\PaymentReceiptController;
 use App\Http\Controllers\PaymentScreenshotController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SalarySlipPrintController;
+use App\Http\Controllers\StaffFileController;
 use App\Http\Controllers\WebsiteContactController;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\WorkspaceCountryController;
@@ -104,6 +105,14 @@ Route::middleware(['auth', 'office'])->group(function () {
         Route::get('/clients/{client}/photo', [ClientDocumentController::class, 'photo'])
             ->middleware('throttle:60,1')
             ->name('clients.photo.show');
+
+        Route::get('/staff/{user}/photo', [StaffFileController::class, 'photo'])
+            ->middleware('throttle:60,1')
+            ->name('staff.photo.show');
+
+        Route::get('/staff/{user}/pcc', [StaffFileController::class, 'pcc'])
+            ->middleware('throttle:60,1')
+            ->name('staff.pcc.show');
 
         Route::get('/payments/{payment}/screenshot', [PaymentScreenshotController::class, 'show'])
             ->middleware('throttle:60,1')

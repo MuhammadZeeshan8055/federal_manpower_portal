@@ -4,15 +4,21 @@ namespace App\Livewire\Settings;
 
 use App\Models\User;
 use App\Models\UserPermission;
+use App\Support\ClientPrivateFiles;
 use App\Support\GrantableModules;
 use App\Support\PortalRefresh;
+use App\Support\StaffPrivateFiles;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
 class ManageUsers extends Component
 {
+    use WithFileUploads;
     use WithPagination;
 
     protected string $paginationTheme = 'portal';
@@ -34,6 +40,21 @@ class ManageUsers extends Component
     public bool $bypass_attendance = false;
 
     public string $monthly_salary = '';
+
+    public string $cnic = '';
+
+    /** @var array<int, string> */
+    public array $phones = ['', '', ''];
+
+    /** @var mixed */
+    public $photo = null;
+
+    /** @var mixed */
+    public $pcc = null;
+
+    public ?string $photo_path = null;
+
+    public ?string $pcc_path = null;
 
     public bool $allowAll = false;
 
@@ -57,6 +78,35 @@ class ManageUsers extends Component
         }
 
         $this->clearModuleAccess();
+    }
+
+    public function updated($name, $value): void
+    {
+        if ($name === 'photo' && $value instanceof TemporaryUploadedFile) {
+            if (! ClientPrivateFiles::matchesAllowedContent($value, true)) {
+                $this->photo = null;
+                $this->addError('photo', 'Photo must be a real JPG or PNG file.');
+
+                return;
+            }
+
+            $this->photo = ClientPrivateFiles::compressTemporaryIfNeeded($value, true);
+            $this->resetValidation('photo');
+
+            return;
+        }
+
+        if ($name === 'pcc' && $value instanceof TemporaryUploadedFile) {
+            if (! ClientPrivateFiles::matchesAllowedContent($value)) {
+                $this->pcc = null;
+                $this->addError('pcc', 'PCC must be a real PDF, JPG, or PNG file.');
+
+                return;
+            }
+
+            $this->pcc = ClientPrivateFiles::compressTemporaryIfNeeded($value);
+            $this->resetValidation('pcc');
+        }
     }
 
     public function updatedSearch(): void
@@ -108,10 +158,35 @@ class ManageUsers extends Component
         $this->role = $user->role;
         $this->bypass_attendance = (bool) $user->bypass_attendance;
         $this->monthly_salary = $user->monthly_salary !== null ? (string) $user->monthly_salary : '';
+        $this->cnic = (string) ($user->cnic ?? '');
+        $this->phones = $this->phonesForForm($user->phones);
+        $this->photo = null;
+        $this->pcc = null;
+        $this->photo_path = $user->photo_path;
+        $this->pcc_path = $user->pcc_path;
         $this->fillModuleAccessFromUser($user);
         $this->formOpen = true;
         $this->successMessage = '';
         $this->resetValidation();
+    }
+
+    public function addPhone(): void
+    {
+        if ($this->denied || count($this->phones) >= 6) {
+            return;
+        }
+
+        $this->phones[] = '';
+    }
+
+    public function removePhone(int $index): void
+    {
+        if ($this->denied || count($this->phones) <= 3 || ! isset($this->phones[$index])) {
+            return;
+        }
+
+        unset($this->phones[$index]);
+        $this->phones = array_values($this->phones);
     }
 
     public function cancelForm(): void
@@ -170,6 +245,7 @@ class ManageUsers extends Component
         }
 
         UserPermission::query()->where('user_id', $user->id)->delete();
+        StaffPrivateFiles::deleteUserFolder($user->id);
         $user->delete();
 
         if ($this->editingId === $id) {
@@ -187,6 +263,8 @@ class ManageUsers extends Component
             'grantModules' => GrantableModules::list(),
             'roleOptions' => $this->roleOptions(),
             'showPermissionGrid' => ! $this->isAdminRole($this->role),
+            'showStaffDetails' => $this->needsStaffDetails(),
+            'maxUploadMb' => max(1, (int) ceil(ClientPrivateFiles::uploadMaxKilobytes() / 1024)),
         ]);
     }
 
@@ -204,7 +282,7 @@ class ManageUsers extends Component
             ? ['nullable', 'string', 'min:8', 'max:100']
             : ['required', 'string', 'min:8', 'max:100'];
 
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:160'],
             'email' => [
                 'required',
@@ -219,19 +297,64 @@ class ManageUsers extends Component
             'allowAll' => ['boolean'],
             'moduleAccess' => ['array'],
         ];
+
+        if (! $this->needsStaffDetails()) {
+            return $rules;
+        }
+
+        $uploadMaxKb = ClientPrivateFiles::uploadMaxKilobytes();
+        $photoMimes = implode(',', ClientPrivateFiles::photoMimes());
+        $docMimes = implode(',', ClientPrivateFiles::allowedMimes());
+        $photoRequired = ! $this->editingId || ! $this->photo_path;
+        $pccRequired = ! $this->editingId || ! $this->pcc_path;
+
+        $rules['cnic'] = [
+            'required',
+            'string',
+            'max:30',
+            Rule::unique('users', 'cnic')->ignore($this->editingId),
+        ];
+        $rules['phones'] = ['required', 'array', 'min:3', 'max:6'];
+        $rules['phones.*'] = ['required', 'string', 'max:40'];
+        $rules['photo'] = [
+            $photoRequired ? 'required' : 'nullable',
+            'image',
+            'max:'.$uploadMaxKb,
+            'mimes:'.$photoMimes,
+            ClientPrivateFiles::contentRule(true),
+        ];
+        $rules['pcc'] = [
+            $pccRequired ? 'required' : 'nullable',
+            'file',
+            'max:'.$uploadMaxKb,
+            'mimes:'.$docMimes,
+            ClientPrivateFiles::contentRule(),
+        ];
+
+        return $rules;
     }
 
     private function createNewUser(): User
     {
-        return User::query()->create([
-            'name' => $this->name,
-            'email' => $this->email,
-            'password' => Hash::make($this->password),
-            'role' => $this->role,
-            'bypass_attendance' => $this->wfhValue(),
-            'monthly_salary' => $this->salaryValue(),
-            'email_verified_at' => now(),
-        ]);
+        $user = null;
+
+        DB::transaction(function () use (&$user) {
+            $user = User::query()->create([
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
+                'role' => $this->role,
+                'bypass_attendance' => $this->wfhValue(),
+                'monthly_salary' => $this->salaryValue(),
+                'cnic' => $this->needsStaffDetails() ? $this->cnic : null,
+                'phones' => $this->needsStaffDetails() ? $this->cleanPhones() : null,
+                'email_verified_at' => now(),
+            ]);
+
+            $this->storeStaffFiles($user);
+        });
+
+        return $user;
     }
 
     private function updateExistingUser(): ?User
@@ -249,19 +372,47 @@ class ManageUsers extends Component
             return null;
         }
 
-        $user->name = $this->name;
-        $user->email = $this->email;
-        $user->role = $this->role;
-        $user->bypass_attendance = $this->wfhValue();
-        $user->monthly_salary = $this->salaryValue();
+        DB::transaction(function () use ($user) {
+            $user->name = $this->name;
+            $user->email = $this->email;
+            $user->role = $this->role;
+            $user->bypass_attendance = $this->wfhValue();
+            $user->monthly_salary = $this->salaryValue();
+            $user->cnic = $this->needsStaffDetails() ? $this->cnic : $user->cnic;
+            $user->phones = $this->needsStaffDetails() ? $this->cleanPhones() : $user->phones;
 
-        if ($this->password !== '') {
-            $user->password = Hash::make($this->password);
-        }
+            if ($this->password !== '') {
+                $user->password = Hash::make($this->password);
+            }
 
-        $user->save();
+            $user->save();
+            $this->storeStaffFiles($user);
+        });
 
         return $user;
+    }
+
+    private function storeStaffFiles(User $user): void
+    {
+        if (! $this->needsStaffDetails()) {
+            return;
+        }
+
+        $updates = [];
+
+        if ($this->photo) {
+            StaffPrivateFiles::deletePath($user->id, $user->photo_path);
+            $updates['photo_path'] = StaffPrivateFiles::storeForUser($user->id, 'photo', $this->photo);
+        }
+
+        if ($this->pcc) {
+            StaffPrivateFiles::deletePath($user->id, $user->pcc_path);
+            $updates['pcc_path'] = StaffPrivateFiles::storeForUser($user->id, 'pcc', $this->pcc);
+        }
+
+        if ($updates !== []) {
+            $user->update($updates);
+        }
     }
 
     // Admins always skip gate — WFH flag only for other roles
@@ -377,7 +528,8 @@ class ManageUsers extends Component
             $query->where(function ($q) use ($like) {
                 $q->where('name', 'like', $like)
                     ->orWhere('email', 'like', $like)
-                    ->orWhere('role', 'like', $like);
+                    ->orWhere('role', 'like', $like)
+                    ->orWhere('cnic', 'like', $like);
             });
         }
 
@@ -416,6 +568,41 @@ class ManageUsers extends Component
         return $role === 'admin' || $role === 'super_admin';
     }
 
+    private function needsStaffDetails(): bool
+    {
+        return in_array($this->role, ['super_admin', 'admin', 'hr', 'accounts', 'staff'], true);
+    }
+
+    private function phonesForForm(?array $saved): array
+    {
+        $phones = [];
+
+        foreach ($saved ?? [] as $phone) {
+            $phones[] = (string) $phone;
+        }
+
+        while (count($phones) < 3) {
+            $phones[] = '';
+        }
+
+        return array_slice($phones, 0, 6);
+    }
+
+    private function cleanPhones(): array
+    {
+        $phones = [];
+
+        foreach ($this->phones as $phone) {
+            $phone = trim((string) $phone);
+
+            if ($phone !== '') {
+                $phones[] = $phone;
+            }
+        }
+
+        return $phones;
+    }
+
     private function clearForm(): void
     {
         $this->editingId = null;
@@ -425,6 +612,12 @@ class ManageUsers extends Component
         $this->role = 'staff';
         $this->bypass_attendance = false;
         $this->monthly_salary = '';
+        $this->cnic = '';
+        $this->phones = ['', '', ''];
+        $this->photo = null;
+        $this->pcc = null;
+        $this->photo_path = null;
+        $this->pcc_path = null;
         $this->allowAll = false;
         $this->successMessage = '';
         $this->clearModuleAccess();

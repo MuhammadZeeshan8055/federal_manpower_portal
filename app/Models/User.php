@@ -20,6 +20,10 @@ class User extends Authenticatable
         'role',
         'bypass_attendance',
         'monthly_salary',
+        'cnic',
+        'phones',
+        'photo_path',
+        'pcc_path',
     ];
 
     protected $hidden = [
@@ -34,6 +38,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'bypass_attendance' => 'boolean',
             'monthly_salary' => 'decimal:2',
+            'phones' => 'array',
         ];
     }
 

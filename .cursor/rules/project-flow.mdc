@@ -96,6 +96,7 @@ alwaysApply: true
  - Add from dropdown: office Add/Edit Client can add a missing trade, country, Care Off, company, batch, or process status from the list; Companies and Universities can add a missing country. New items save to the database and show in Operations / Batches. Client portal cannot add masters. Board / University stays a typed field.
  - Add Client Cancel: clears the form and opens a blank Add Client without a page refresh.
  - Client nationality on Add / Edit / View / Print BIO DATA / portal application. Default Pakistan. Destination Country stays the job country.
+ - Staff details on Manage Users: photo, CNIC, PCC, and at least 3 phones. Files stay private and open only for admins.
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

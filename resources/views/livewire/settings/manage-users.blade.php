@@ -64,7 +64,7 @@
                     type="search"
                     class="users-toolbar__search"
                     wire:model.live.debounce.300ms="search"
-                    placeholder="Search name, email, role…"
+                    placeholder="Search name, email, CNIC, role…"
                 >
             </div>
 
@@ -74,6 +74,7 @@
                         <tr>
                             <th>Name</th>
                             <th>Email</th>
+                            <th>CNIC</th>
                             <th>Role</th>
                             <th>WFH</th>
                             <th class="master-actions-heading">Actions</th>
@@ -84,6 +85,7 @@
                             <tr wire:key="user-{{ $user->id }}">
                                 <td>{{ $user->name }}</td>
                                 <td>{{ $user->email }}</td>
+                                <td>{{ $user->cnic ?: '—' }}</td>
                                 <td>{{ $user->roleLabel() }}</td>
                                 <td>
                                     @if ($user->bypass_attendance)
@@ -116,7 +118,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5">No office users found.</td>
+                                <td colspan="6">No office users found.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -177,7 +179,68 @@
                                 <small class="muted">Used as gross amount when creating salary slips</small>
                                 @error('monthly_salary') <span class="master-error">{{ $message }}</span> @enderror
                             </label>
+
+                            @if ($showStaffDetails)
+                                <label>
+                                    CNIC
+                                    <input type="text" wire:model="cnic" maxlength="30" placeholder="e.g. 35202-1234567-1">
+                                    @error('cnic') <span class="master-error">{{ $message }}</span> @enderror
+                                </label>
+                            @endif
                         </div>
+
+                        @if ($showStaffDetails)
+                            <div class="user-staff-details">
+                                <p class="user-perms__eyebrow">Staff details</p>
+
+                                <div class="user-modal__grid">
+                                    @foreach ($phones as $index => $phone)
+                                        <label wire:key="staff-phone-{{ $index }}">
+                                            Phone {{ $index + 1 }}
+                                            <span class="user-staff-details__phone">
+                                                <input type="tel" wire:model="phones.{{ $index }}" maxlength="40">
+                                                @if (count($phones) > 3)
+                                                    <button type="button" class="text-button" wire:click="removePhone({{ $index }})">Remove</button>
+                                                @endif
+                                            </span>
+                                            @error('phones.'.$index) <span class="master-error">{{ $message }}</span> @enderror
+                                        </label>
+                                    @endforeach
+                                </div>
+                                @error('phones') <span class="master-error">{{ $message }}</span> @enderror
+
+                                @if (count($phones) < 6)
+                                    <button type="button" class="text-button user-staff-details__add" wire:click="addPhone">Add phone</button>
+                                @endif
+
+                                <div class="user-modal__grid">
+                                    <label>
+                                        Photo
+                                        @if ($photo_path && $editingId)
+                                            <a class="bio-doc-link" href="{{ route('staff.photo.show', $editingId) }}" target="_blank" rel="noopener">View current photo</a>
+                                        @endif
+                                        <span class="bio-file-placeholder">
+                                            <input type="file" wire:model="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                                            <small>JPG/PNG · HD up to {{ $maxUploadMb }} MB</small>
+                                        </span>
+                                        @error('photo') <span class="master-error">{{ $message }}</span> @enderror
+                                        <div wire:loading wire:target="photo" class="muted" style="font-size:0.7rem;">Uploading…</div>
+                                    </label>
+                                    <label>
+                                        PCC
+                                        @if ($pcc_path && $editingId)
+                                            <a class="bio-doc-link" href="{{ route('staff.pcc.show', $editingId) }}" target="_blank" rel="noopener">View current PCC</a>
+                                        @endif
+                                        <span class="bio-file-placeholder">
+                                            <input type="file" wire:model="pcc" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                                            <small>PDF/JPG/PNG · up to {{ $maxUploadMb }} MB</small>
+                                        </span>
+                                        @error('pcc') <span class="master-error">{{ $message }}</span> @enderror
+                                        <div wire:loading wire:target="pcc" class="muted" style="font-size:0.7rem;">Uploading…</div>
+                                    </label>
+                                </div>
+                            </div>
+                        @endif
 
                         @if ($showPermissionGrid)
                             <label class="user-perms__all user-modal__wfh">
