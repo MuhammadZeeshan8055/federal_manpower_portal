@@ -97,6 +97,7 @@ alwaysApply: true
  - Add Client Cancel: clears the form and opens a blank Add Client without a page refresh.
  - Client nationality on Add / Edit / View / Print BIO DATA / portal application. Default Pakistan. Destination Country stays the job country.
  - Staff details on Manage Users: photo, CNIC, PCC, and at least 3 phones. Files stay private and open only for admins.
+ - Tasks: every office login sees My Tasks; Admin / Super Admin assigns (priority High/Medium/Low, due date, Pending / In progress / Done); bell on assign and status change.
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

@@ -4,13 +4,13 @@ namespace App\Support;
 
 class GrantableModules
 {
-    // Modules you can tick in Manage Users (Settings is admin-only, skip it)
+    // Modules you can tick in Manage Users (Settings and Tasks are always gated, skip them)
     public static function list(): array
     {
         $list = [];
 
         foreach (config('portal.modules', []) as $module) {
-            if ($module['key'] === 'settings') {
+            if ($module['key'] === 'settings' || $module['key'] === 'tasks') {
                 continue;
             }
 

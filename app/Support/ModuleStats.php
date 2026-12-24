@@ -125,7 +125,13 @@ class ModuleStats
             $table = $tables[$featureKey] ?? null;
             $count = 0;
 
-            if ($table) {
+            if ($moduleKey === 'tasks') {
+                if ($featureKey === 'my') {
+                    $count = self::myOpenTaskCount();
+                } elseif ($featureKey === 'list') {
+                    $count = self::openTaskCount();
+                }
+            } elseif ($table) {
                 if ($featureKey === 'companies') {
                     $count = self::companyCount('employer');
                 } elseif ($featureKey === 'universities') {
@@ -227,6 +233,29 @@ class ModuleStats
         return (int) DB::table('staff_loans')
             ->where('user_id', auth()->id())
             ->where('status', 'open')
+            ->count();
+    }
+
+    private static function openTaskCount()
+    {
+        if (! Schema::hasTable('tasks')) {
+            return 0;
+        }
+
+        return (int) DB::table('tasks')
+            ->whereIn('status', ['pending', 'in_progress'])
+            ->count();
+    }
+
+    private static function myOpenTaskCount()
+    {
+        if (! Schema::hasTable('tasks') || ! auth()->id()) {
+            return 0;
+        }
+
+        return (int) DB::table('tasks')
+            ->where('assigned_to', auth()->id())
+            ->whereIn('status', ['pending', 'in_progress'])
             ->count();
     }
 

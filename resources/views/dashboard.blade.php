@@ -188,13 +188,21 @@
         <livewire:employers.manage-job-approvals lazy />
     </div>
 
+    <div class="portal-screen" data-module="tasks" data-feature="my" x-show="moduleKey === 'tasks' && featureKey === 'my'">
+        <livewire:tasks.my-tasks lazy />
+    </div>
+
+    <div class="portal-screen" data-module="tasks" data-feature="list" x-show="moduleKey === 'tasks' && featureKey === 'list'">
+        <livewire:tasks.manage-tasks lazy />
+    </div>
+
     <div class="portal-screen" data-module="settings" data-feature="users" x-show="moduleKey === 'settings' && featureKey === 'users'">
         <livewire:settings.manage-users lazy />
     </div>
 
     <div
         class="module-placeholder__hero"
-        x-show="!(moduleKey === 'operations' && ['countries', 'companies', 'universities', 'care_offs', 'trades', 'process_statuses'].includes(featureKey)) && !(moduleKey === 'clients' && ['create', 'list', 'batches', 'documents'].includes(featureKey)) && !(moduleKey === 'visitors' && ['list', 'reminders', 'enquiries'].includes(featureKey)) && !(moduleKey === 'attendance' && ['office-settings', 'my-daily-attendance', 'my-loans', 'staff-daily-attendance', 'apply-leave', 'leave-approvals', 'holidays', 'salary-slips', 'staff-loans'].includes(featureKey)) && !(moduleKey === 'accounts' && ['payments', 'protector_payments', 'payment_methods', 'reports'].includes(featureKey)) && !(moduleKey === 'employers' && ['jobs', 'approvals', 'job-approvals'].includes(featureKey)) && !(moduleKey === 'settings' && featureKey === 'users')"
+        x-show="!(moduleKey === 'operations' && ['countries', 'companies', 'universities', 'care_offs', 'trades', 'process_statuses'].includes(featureKey)) && !(moduleKey === 'clients' && ['create', 'list', 'batches', 'documents'].includes(featureKey)) && !(moduleKey === 'visitors' && ['list', 'reminders', 'enquiries'].includes(featureKey)) && !(moduleKey === 'attendance' && ['office-settings', 'my-daily-attendance', 'my-loans', 'staff-daily-attendance', 'apply-leave', 'leave-approvals', 'holidays', 'salary-slips', 'staff-loans'].includes(featureKey)) && !(moduleKey === 'accounts' && ['payments', 'protector_payments', 'payment_methods', 'reports'].includes(featureKey)) && !(moduleKey === 'employers' && ['jobs', 'approvals', 'job-approvals'].includes(featureKey)) && !(moduleKey === 'tasks' && ['my', 'list'].includes(featureKey)) && !(moduleKey === 'settings' && featureKey === 'users')"
     >
         <p>This screen will hold the real tools for this feature. Next steps will add forms and tables here.</p>
         <p class="muted">

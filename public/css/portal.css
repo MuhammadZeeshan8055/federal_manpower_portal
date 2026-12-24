@@ -5965,3 +5965,42 @@ button.module-summary__card:disabled {
     white-space: normal;
     flex-wrap: wrap;
 }
+.task-priority {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.62rem;
+    font-weight: 800;
+}
+.task-priority--high {
+    color: #b42318;
+    background: #fdecea;
+}
+.task-priority--medium {
+    color: #8d8212;
+    background: #fdfbdc;
+}
+.task-priority--low {
+    color: #1c7ab4;
+    background: #eaf5fb;
+}
+.task-due--overdue {
+    color: #b42318;
+    font-weight: 700;
+}
+[data-theme="dark"] .task-priority--high {
+    color: #f0a8a2;
+    background: rgba(224, 93, 104, 0.16);
+}
+[data-theme="dark"] .task-priority--medium {
+    color: #eee479;
+    background: rgba(249, 233, 58, 0.12);
+}
+[data-theme="dark"] .task-priority--low {
+    color: #83c9ef;
+    background: rgba(51, 151, 199, 0.16);
+}
+[data-theme="dark"] .task-due--overdue {
+    color: #f0a8a2;
+}

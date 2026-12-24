@@ -117,6 +117,16 @@ return [
             ],
         ],
         [
+            'key' => 'tasks',
+            'title' => 'Tasks',
+            'description' => 'Assigned work, priority, due dates, and status.',
+            'icon' => 'check',
+            'children' => [
+                ['key' => 'my', 'label' => 'My Tasks', 'icon' => 'list'],
+                ['key' => 'list', 'label' => 'All Tasks', 'icon' => 'check', 'admin_only' => true],
+            ],
+        ],
+        [
             'key' => 'settings',
             'title' => 'Settings',
             'description' => 'Users and access control.',

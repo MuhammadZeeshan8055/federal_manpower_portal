@@ -60,6 +60,25 @@ class PortalModules
             return $module;
         }
 
+        // Tasks: every office login sees My Tasks. Only admin sees All Tasks.
+        if ($moduleKey === 'tasks') {
+            if (! $user->isOfficeUser()) {
+                return null;
+            }
+
+            $myTasks = [];
+
+            foreach ($module['children'] ?? [] as $feature) {
+                if ($feature['key'] === 'my') {
+                    $myTasks[] = $feature;
+                }
+            }
+
+            $module['children'] = $myTasks;
+
+            return $module;
+        }
+
         // Staff / HR: only features they can view
         $allowedFeatures = [];
 

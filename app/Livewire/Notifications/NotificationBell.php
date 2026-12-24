@@ -141,6 +141,34 @@ class NotificationBell extends Component
             return;
         }
 
+        if ($row->type === 'task_assigned') {
+            $this->js(
+                'window.dispatchEvent(new CustomEvent("portal-go", { detail: {'
+                .' module: "tasks",'
+                .' feature: "my"'
+                .' }}));'
+            );
+
+            return;
+        }
+
+        if ($row->type === 'task_done' || $row->type === 'task_updated') {
+            $feature = 'my';
+
+            if ($user->isAdmin()) {
+                $feature = 'list';
+            }
+
+            $this->js(
+                'window.dispatchEvent(new CustomEvent("portal-go", { detail: {'
+                .' module: "tasks",'
+                .' feature: "'.$feature.'"'
+                .' }}));'
+            );
+
+            return;
+        }
+
         if (in_array($row->type, ['employer_job_pending', 'employer_pending'], true)) {
             $feature = $row->feature_key ?: ($row->type === 'employer_job_pending' ? 'job-approvals' : 'approvals');
 
