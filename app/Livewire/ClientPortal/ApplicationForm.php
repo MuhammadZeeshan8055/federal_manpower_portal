@@ -47,6 +47,8 @@ class ApplicationForm extends Component
 
     public string $religion = '';
 
+    public string $nationality = 'Pakistan';
+
     public string $cnic = '';
 
     public string $phone = '';
@@ -216,6 +218,7 @@ class ApplicationForm extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
+            'nationality' => ['required', 'string', 'max:100'],
             'cnic' => ['required', 'string', 'max:30'],
             'photo' => $this->photoRules(),
         ], [], $this->labels());
@@ -278,6 +281,7 @@ class ApplicationForm extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
+            'nationality' => ['required', 'string', 'max:100'],
             'cnic' => [
                 'required',
                 'string',
@@ -327,6 +331,7 @@ class ApplicationForm extends Component
                 'date_of_birth' => $this->date_of_birth,
                 'marital_status' => $this->marital_status,
                 'religion' => $this->religion,
+                'nationality' => $this->nationality,
                 'cnic' => $this->cnic,
                 'place_of_birth' => $this->nullIfEmpty($this->place_of_birth),
                 'phone' => $this->nullIfEmpty($this->phone),
@@ -532,6 +537,7 @@ class ApplicationForm extends Component
         $this->date_of_birth = optional($client->date_of_birth)->format('Y-m-d') ?? '';
         $this->marital_status = $client->marital_status;
         $this->religion = $client->religion;
+        $this->nationality = (string) ($client->nationality ?: 'Pakistan');
         $this->cnic = $client->cnic;
         $this->place_of_birth = (string) ($client->place_of_birth ?? '');
         $this->phone = (string) ($client->phone ?? '');

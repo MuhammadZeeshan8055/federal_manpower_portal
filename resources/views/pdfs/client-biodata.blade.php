@@ -536,7 +536,9 @@
             </tr>
             <tr>
                 <td class="label">PLACE OF BIRTH</td>
-                <td class="value" colspan="3">{!! $show($client->place_of_birth) !!}</td>
+                <td class="value" colspan="2">{!! $show($client->place_of_birth) !!}</td>
+                <td class="label">NATIONALITY</td>
+                <td class="value">{!! $show($client->nationality) !!}</td>
                 <td class="label">C.O</td>
                 <td class="value">{!! $show($careOff) !!}</td>
             </tr>

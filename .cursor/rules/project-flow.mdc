@@ -95,6 +95,7 @@ alwaysApply: true
  - Laptop table wrap: remaining office tables wrap long text onto multiple lines so laptop screens do not scroll sideways
  - Add from dropdown: office Add/Edit Client can add a missing trade, country, Care Off, company, batch, or process status from the list; Companies and Universities can add a missing country. New items save to the database and show in Operations / Batches. Client portal cannot add masters. Board / University stays a typed field.
  - Add Client Cancel: clears the form and opens a blank Add Client without a page refresh.
+ - Client nationality on Add / Edit / View / Print BIO DATA / portal application. Default Pakistan. Destination Country stays the job country.
 
 ### Not done yet (Phase 1)
 - Country-based document checklist rules

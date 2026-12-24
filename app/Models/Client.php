@@ -29,6 +29,7 @@ class Client extends Model
         'date_of_birth',
         'marital_status',
         'religion',
+        'nationality',
         'cnic',
         'place_of_birth',
         'phone',

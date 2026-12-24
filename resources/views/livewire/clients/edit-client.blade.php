@@ -141,6 +141,11 @@
                                 @error('religion') <span class="master-error">{{ $message }}</span> @enderror
                             </label>
                             <label>
+                                <span class="bio-form__label">Nationality <span class="bio-required">*</span></span>
+                                <input type="text" wire:model="nationality" required>
+                                @error('nationality') <span class="master-error">{{ $message }}</span> @enderror
+                            </label>
+                            <label>
                                 <span class="bio-form__label">ID number (CNIC) <span class="bio-required">*</span></span>
                                 <input type="text" wire:model="cnic" required>
                                 @error('cnic') <span class="master-error">{{ $message }}</span> @enderror

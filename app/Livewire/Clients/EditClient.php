@@ -89,6 +89,8 @@ class EditClient extends Component
 
     public string $religion = '';
 
+    public string $nationality = 'Pakistan';
+
     public string $cnic = '';
 
     public string $phone = '';
@@ -208,6 +210,7 @@ class EditClient extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
+            'nationality' => ['required', 'string', 'max:100'],
             'cnic' => ['required', 'string', 'max:30', Rule::unique('clients', 'cnic')->ignore($this->clientId)],
             'passport_number' => ['required', 'string', 'max:50'],
             'passport_issue_date' => ['required', 'date'],
@@ -319,6 +322,7 @@ class EditClient extends Component
                 'date_of_birth' => $this->date_of_birth,
                 'marital_status' => $this->marital_status,
                 'religion' => $this->religion,
+                'nationality' => $this->nationality,
                 'cnic' => $this->cnic,
                 'place_of_birth' => $this->nullIfEmpty($this->place_of_birth),
                 'phone' => $this->nullIfEmpty($this->phone),
@@ -523,6 +527,7 @@ class EditClient extends Component
         $this->date_of_birth = optional($client->date_of_birth)->format('Y-m-d') ?? '';
         $this->marital_status = $client->marital_status;
         $this->religion = $client->religion;
+        $this->nationality = (string) ($client->nationality ?: 'Pakistan');
         $this->cnic = $client->cnic;
         $this->phone = (string) ($client->phone ?? '');
         $this->email = (string) ($client->email ?? '');

@@ -82,6 +82,8 @@ class ClientBioDataForm extends Component
 
     public string $religion = '';
 
+    public string $nationality = 'Pakistan';
+
     public string $cnic = '';
 
     public string $phone = '';
@@ -219,6 +221,7 @@ class ClientBioDataForm extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
+            'nationality' => ['required', 'string', 'max:100'],
             'cnic' => ['required', 'string', 'max:30', Rule::unique('clients', 'cnic')],
             'photo' => $this->photoRules(),
         ], [], [
@@ -308,6 +311,7 @@ class ClientBioDataForm extends Component
             'date_of_birth' => ['required', 'date'],
             'marital_status' => ['required', 'in:single,married,divorced,widowed'],
             'religion' => ['required', 'string', 'max:100'],
+            'nationality' => ['required', 'string', 'max:100'],
             'cnic' => ['required', 'string', 'max:30', Rule::unique('clients', 'cnic')],
             'passport_number' => ['required', 'string', 'max:50'],
             'passport_issue_date' => ['required', 'date'],
@@ -370,6 +374,7 @@ class ClientBioDataForm extends Component
                 'date_of_birth' => $this->date_of_birth,
                 'marital_status' => $this->marital_status,
                 'religion' => $this->religion,
+                'nationality' => $this->nationality,
                 'cnic' => $this->cnic,
                 'place_of_birth' => $this->nullIfEmpty($this->place_of_birth),
                 'phone' => $this->nullIfEmpty($this->phone),
@@ -521,6 +526,7 @@ class ClientBioDataForm extends Component
         $this->date_of_birth = '';
         $this->marital_status = '';
         $this->religion = '';
+        $this->nationality = 'Pakistan';
         $this->cnic = '';
         $this->phone = '';
         $this->email = '';

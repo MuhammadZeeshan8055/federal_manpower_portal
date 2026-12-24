@@ -81,6 +81,7 @@
                         <div><dt>Age</dt><dd>{{ $client->age ?? '—' }}</dd></div>
                         <div><dt>Marital status</dt><dd>{{ $client->marital_status ?: '—' }}</dd></div>
                         <div><dt>Religion</dt><dd>{{ $client->religion }}</dd></div>
+                        <div><dt>Nationality</dt><dd>{{ $client->nationality ?: '—' }}</dd></div>
                         <div><dt>CNIC</dt><dd>{{ $client->cnic }}</dd></div>
                         <div><dt>Place of birth</dt><dd>{{ $client->place_of_birth ?: '—' }}</dd></div>
                         <div><dt>Phone</dt><dd>{{ $client->phone ?: '—' }}</dd></div>

@@ -138,11 +138,16 @@
                                 @error('religion') <span class="ep-field-error">{{ $message }}</span> @enderror
                             </label>
                             <label>
-                                ID number (CNIC) *
-                                <input type="text" wire:model="cnic" placeholder="e.g. 35202-1234567-1">
-                                @error('cnic') <span class="ep-field-error">{{ $message }}</span> @enderror
+                                Nationality *
+                                <input type="text" wire:model="nationality">
+                                @error('nationality') <span class="ep-field-error">{{ $message }}</span> @enderror
                             </label>
                         </div>
+                        <label>
+                            ID number (CNIC) *
+                            <input type="text" wire:model="cnic" placeholder="e.g. 35202-1234567-1">
+                            @error('cnic') <span class="ep-field-error">{{ $message }}</span> @enderror
+                        </label>
                         <label>
                             Place of birth
                             <input type="text" wire:model="place_of_birth">
